@@ -1,0 +1,1851 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>محمد عبده | Frontend Developer</title>
+
+  <!-- Google Fonts: Tajawal + Alexandria + Cairo + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Tajawal:wght@400;500;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ================= NAVBAR (ثابت لحد آخر الصفحة) ================= -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <!-- أقصى اليمين خالص: اللوجو والاسم -->
+      <a href="#home" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+            <line x1="14" y1="4" x2="10" y2="20"></line>
+          </svg>
+        </span>
+        <span class="brand-name">محمد عبده</span>
+      </a>
+
+      <!-- أقصى الشمال خالص: الروابط + زرار الوضع الليلي والنهاري -->
+      <div class="nav-left-group">
+        <nav class="nav-links" id="navLinks">
+          <a href="#home" class="nav-link active">الرئيسية</a>
+          <a href="#about" class="nav-link">عني</a>
+          <a href="#portfolio" class="nav-link">الأعمال</a>
+          <a href="#experience" class="nav-link">الخبرة</a>
+          <a href="#testimonials" class="nav-link">التوصيات</a>
+          <a href="#contact" class="nav-link">تواصل</a>
+        </nav>
+
+        <button
+          class="theme-toggle"
+          id="themeToggle"
+          type="button"
+          aria-label="تبديل الوضع الليلي والنهاري"
+          title="تبديل الوضع"
+        >
+          <span class="toggle-track">
+            <span class="toggle-thumb">
+              <!-- أيقونة القمر -->
+              <svg class="icon-moon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+              <!-- أيقونة الشمس -->
+              <svg class="icon-sun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              </svg>
+            </span>
+          </span>
+        </button>
+
+        <!-- زرار القائمة للموبايل فقط -->
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="فتح القائمة">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= قايمة تخصيص المظهر الجانبية + زرار الترس ================= -->
+  <aside class="settings-drawer" id="settingsDrawer" aria-label="تخصيص المظهر">
+    <button
+      class="settings-trigger"
+      id="settingsTrigger"
+      type="button"
+      aria-label="تخصيص المظهر"
+      title="تخصيص المظهر"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7.03 7.03 0 0 0-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.48.48 0 0 0-.48.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87a.48.48 0 0 0 .12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.48-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/>
+      </svg>
+    </button>
+
+    <div class="drawer-inner">
+      <div class="drawer-header">
+        <div class="drawer-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="21" x2="4" y2="14"></line>
+            <line x1="4" y1="10" x2="4" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12" y2="3"></line>
+            <line x1="20" y1="21" x2="20" y2="16"></line>
+            <line x1="20" y1="12" x2="20" y2="3"></line>
+            <line x1="1" y1="14" x2="7" y2="14"></line>
+            <line x1="9" y1="8" x2="15" y2="8"></line>
+            <line x1="17" y1="16" x2="23" y2="16"></line>
+          </svg>
+          <h3>تخصيص المظهر</h3>
+        </div>
+        <button class="drawer-close" id="drawerClose" type="button" aria-label="إغلاق">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="drawer-body">
+        <!-- قسم نوع الخط -->
+        <div class="drawer-section">
+          <div class="section-label">
+            <span class="label-icon">A</span>
+            <span>نوع الخط</span>
+          </div>
+
+          <div class="font-options">
+            <button class="font-card" type="button" data-font="Alexandria" style="font-family: 'Alexandria', sans-serif;">
+              <div class="font-info">
+                <span class="font-name">Alexandria</span>
+                <span class="font-sub">Alexandria</span>
+              </div>
+              <span class="font-check" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+            </button>
+
+            <button class="font-card active" type="button" data-font="Tajawal" style="font-family: 'Tajawal', sans-serif;">
+              <div class="font-info">
+                <span class="font-name">Tajawal</span>
+                <span class="font-sub">الخط الافتراضي</span>
+              </div>
+              <span class="font-check" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+            </button>
+
+            <button class="font-card" type="button" data-font="Cairo" style="font-family: 'Cairo', sans-serif;">
+              <div class="font-info">
+                <span class="font-name">Cairo</span>
+                <span class="font-sub">Cairo</span>
+              </div>
+              <span class="font-check" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- قسم لون الثيم -->
+        <div class="drawer-section">
+          <div class="section-label">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 3a9 9 0 0 0 0 18h1.5a2.5 2.5 0 0 0 0-5H12a1 1 0 0 1 0-2h4a5 5 0 0 0 0-10h-4zm-4.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/>
+            </svg>
+            <span>لون الثيم</span>
+          </div>
+
+          <div class="theme-colors">
+            <button class="color-dot active" type="button" data-accent="purple" style="--dot:#7c6ef6" aria-label="بنفسجي"></button>
+            <button class="color-dot" type="button" data-accent="coral" style="--dot:#fb7185" aria-label="وردي مرجاني"></button>
+            <button class="color-dot" type="button" data-accent="emerald" style="--dot:#10b981" aria-label="أخضر زمردي"></button>
+            <button class="color-dot" type="button" data-accent="sky" style="--dot:#0ea5e9" aria-label="أزرق سماوي"></button>
+            <button class="color-dot" type="button" data-accent="rose" style="--dot:#f43f5e" aria-label="أحمر وردي"></button>
+            <button class="color-dot" type="button" data-accent="orange" style="--dot:#f97316" aria-label="برتقالي"></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <button class="reset-btn" id="resetSettings" type="button">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+            <path d="M3 3v5h5"></path>
+          </svg>
+          <span>إعادة الضبط</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================= زرار الصاروخ للرجوع لأول الصفحة ================= -->
+  <button
+    class="scroll-top-btn"
+    id="scrollTopBtn"
+    type="button"
+    aria-label="العودة لأعلى الصفحة"
+    title="العودة لأعلى الصفحة"
+  >
+    <svg class="rocket-svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2c2.8 2.4 4.5 6.2 4.5 10.2 0 1.4-.2 2.7-.6 3.8l2.1 2.1c.3.3.2.8-.2 1l-3.4 1.1c-.4.1-.8-.1-.9-.5l-.4-1.3h-2.2l-.4 1.3c-.1.4-.5.6-.9.5l-3.4-1.1c-.4-.1-.5-.7-.2-1l2.1-2.1c-.4-1.1-.6-2.4-.6-3.8C7.5 8.2 9.2 4.4 12 2zm0 5.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/>
+    </svg>
+  </button>
+
+  <main>
+    <!-- ================= HERO SECTION ================= -->
+    <section class="hero" id="home">
+      <div class="hero-bg-glow glow-1" aria-hidden="true"></div>
+      <div class="hero-bg-glow glow-2" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <!-- العمود الأيمن: المحتوى -->
+        <div class="hero-content">
+          <div class="status-badge">
+            <span class="status-dot"></span>
+            <span>متاح للشغل الحر</span>
+          </div>
+
+          <p class="hero-greeting">
+            مرحباً، أنا <span class="wave-emoji">👋</span>
+          </p>
+
+          <h1 class="hero-name">محمد عبده</h1>
+
+          <div class="role-wrapper">
+            <span class="role-badge">
+              <span class="role-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                  <line x1="14" y1="4" x2="10" y2="20"></line>
+                </svg>
+              </span>
+              <span class="role-text">Frontend Developer</span>
+            </span>
+          </div>
+
+          <p class="hero-description">
+            بحول أفكارك لـ <span class="highlight">تجارب رقمية مميزة</span>.
+            متخصص في بناء مواقع وتطبيقات ويب حديثة بأحدث التقنيات.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#portfolio" class="btn btn-primary">
+              <span>استكشف أعمالي</span>
+              <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+            </a>
+
+            <a href="#contact" class="btn btn-secondary">
+              <span>تواصل معي</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path>
+              </svg>
+            </a>
+          </div>
+
+          <div class="tech-stack">
+            <div class="tech-pill">
+              <svg class="tech-icon" width="19" height="19" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="2.2" fill="#38bdf8" />
+                <ellipse cx="12" cy="12" rx="10" ry="4.2" stroke="#38bdf8" stroke-width="1.5" />
+                <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)" stroke="#38bdf8" stroke-width="1.5" />
+                <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)" stroke="#38bdf8" stroke-width="1.5" />
+              </svg>
+              <span>React</span>
+            </div>
+
+            <div class="tech-pill">
+              <svg class="tech-icon" width="19" height="19" viewBox="0 0 24 24">
+                <rect width="20" height="20" x="2" y="2" rx="4" fill="#3178c6" />
+                <text x="12" y="16" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="800" font-family="sans-serif">TS</text>
+              </svg>
+              <span>TypeScript</span>
+            </div>
+
+            <div class="tech-pill">
+              <svg class="tech-icon" width="19" height="19" viewBox="0 0 24 24" fill="#06b6d4">
+                <path d="M12 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35.98 1 2.12 2.15 4.59 2.15 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.31-.74-1.91-1.35C15.61 7.15 14.47 6 12 6zm-5 6c-2.67 0-4.33 1.33-5 4 1-1.33 2.17-1.83 3.5-1.5.76.19 1.31.74 1.91 1.35.98 1 2.12 2.15 4.59 2.15 2.67 0 4.33-1.33 5-4-1 1.33-2.17 1.83-3.5 1.5-.76-.19-1.31-.74-1.91-1.35C10.61 13.15 9.47 12 7 12z" />
+              </svg>
+              <span>Tailwind</span>
+            </div>
+
+            <div class="tech-pill">
+              <svg class="tech-icon" width="19" height="19" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" fill="#ffffff" />
+                <text x="12" y="16" text-anchor="middle" fill="#0b0f1e" font-size="11.5" font-weight="900" font-family="sans-serif">N</text>
+              </svg>
+              <span>Next.js</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- العمود الأيسر: الدائرتين + الصورة المتداخلة (بدون أي هوفر على الصورة أو اللوجوهات) -->
+        <div class="hero-visual">
+          <div class="orbit-system" aria-hidden="true">
+            <svg class="orbit-outer-svg" viewBox="0 0 400 400" fill="none">
+              <circle
+                cx="200"
+                cy="200"
+                r="196"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-dasharray="6 8"
+                stroke-linecap="round"
+              />
+            </svg>
+            <div class="orbit-inner"></div>
+          </div>
+
+          <div class="avatar-stage">
+            <div class="avatar-ambient-glow" aria-hidden="true"></div>
+
+            <div class="avatar-ring">
+              <div class="avatar-inner">
+                <!-- حط هنا مسار صورتك الشخصية -->
+                <img
+                  src="imges/photo_2026-12-06_06-24-15.jpg"
+                  alt="محمد عبده - مطور واجهات أمامية"
+                  class="avatar-img"
+                />
+              </div>
+            </div>
+
+            <!-- 1. React أعلى اليمين -->
+            <div class="floating-badge badge-react" aria-hidden="true">
+              <div class="badge-float-inner">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="2.2" fill="#38bdf8" />
+                  <ellipse cx="12" cy="12" rx="10" ry="4.2" stroke="#38bdf8" stroke-width="1.5" />
+                  <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)" stroke="#38bdf8" stroke-width="1.5" />
+                  <ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)" stroke="#38bdf8" stroke-width="1.5" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- 2. Vue أعلى الشمال -->
+            <div class="floating-badge badge-vue" aria-hidden="true">
+              <div class="badge-float-inner">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M2 4h4l6 10.5L18 4h4L12 21 2 4z" fill="#42b883" />
+                  <path d="M6 4h3.5L12 8.5 14.5 4H18l-6 10.5L6 4z" fill="#35495e" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- 3. Code </> أسفل Vue -->
+            <div class="floating-badge badge-code" aria-hidden="true">
+              <div class="badge-float-inner">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                  <line x1="14" y1="4" x2="10" y2="20"></line>
+                </svg>
+              </div>
+            </div>
+
+            <!-- 4. Figma أسفل اليمين -->
+            <div class="floating-badge badge-figma" aria-hidden="true">
+              <div class="badge-float-inner">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none">
+                  <path d="M8.5 2h3.5v6.5H8.5a3.25 3.25 0 0 1 0-6.5z" fill="#f24e1e" />
+                  <path d="M12 2h3.5a3.25 3.25 0 1 1 0 6.5H12V2z" fill="#ff7262" />
+                  <path d="M12 8.5h3.5a3.25 3.25 0 1 1 0 6.5H12V8.5z" fill="#1abcfe" />
+                  <path d="M8.5 8.5H12V15H8.5a3.25 3.25 0 0 1 0-6.5z" fill="#a259ff" />
+                  <path d="M8.5 15H12v3.25A3.25 3.25 0 1 1 8.5 15z" fill="#0acf83" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- مؤشر النزول لأسفل -->
+      <a href="#about" class="scroll-indicator" aria-label="اكتشف المزيد">
+        <span class="scroll-text">اكتشف المزيد</span>
+        <span class="mouse-icon">
+          <span class="mouse-wheel"></span>
+        </span>
+      </a>
+    </section>
+
+    <!-- ================= ABOUT SECTION (عن محمد عبده) ================= -->
+    <section class="about-section" id="about">
+      <div class="container">
+        <!-- عنوان السكشن في النص -->
+        <div class="section-header">
+          <span class="section-eyebrow">من أنا</span>
+          <h2 class="section-title">
+            عن <span class="accent-text">محمد عبده</span>
+          </h2>
+          <span class="section-underline" aria-hidden="true"></span>
+        </div>
+
+        <div class="about-grid">
+          <!-- العمود الأيمن: النصوص + الشارات + كارت ما أقدمه -->
+          <div class="about-right">
+            <h3 class="about-subtitle">
+              بحب أحول الأفكار <span class="accent-text">لواقع رقمي</span>
+            </h3>
+
+            <p class="about-text">
+              مطور واجهات أمامية بخبرة +8 سنوات في بناء تطبيقات ويب حديثة وتصميم تجارب مستخدم استثنائية.
+            </p>
+
+            <p class="about-text">
+              بشتغل بأحدث التقنيات زي <span class="inline-tech">React</span> و <span class="inline-tech">Next.js</span> و <span class="inline-tech">TypeScript</span> عشان أقدم حلول عالية الجودة وتعدي التوقعات.
+            </p>
+
+            <!-- الـ 3 شارات -->
+            <div class="about-badges">
+              <div class="about-pill">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 13.2L5 12.4v3.8c0 1.8 3.1 3.3 7 3.3s7-1.5 7-3.3v-3.8l-7 3.8z"/>
+                </svg>
+                <span>حاسبات ومعلومات</span>
+              </div>
+
+              <div class="about-pill">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M20 7h-4V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zM10 5h4v2h-4V5z"/>
+                </svg>
+                <span>+50 مشروع</span>
+              </div>
+
+              <div class="about-pill">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                </svg>
+                <span>+35 عميل سعيد</span>
+              </div>
+            </div>
+
+            <!-- كارت ما أقدمه -->
+            <div class="services-box">
+              <div class="services-box-header">
+                <h4>ما أقدمه</h4>
+                <svg class="offer-rocket" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19.5 4.5c-3.2-.2-6.7.9-9.2 3.4L7.7 10.5l-3.2.5c-.4.1-.7.4-.8.8l-.6 2.6c-.1.4.2.8.6.8l2.7.2 2.4 2.4.2 2.7c0 .4.4.7.8.6l2.6-.6c.4-.1.7-.4.8-.8l.5-3.2 2.6-2.6c2.5-2.5 3.6-6 3.4-9.2 0-.4-.3-.7-.7-.7zm-4.9 6.6a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2z"/>
+                </svg>
+              </div>
+
+              <ul class="offer-list">
+                <li>تطوير تطبيقات ويب متكاملة بـ React &amp; Next.js</li>
+                <li>تصميم واجهات مستخدم حديثة وجذابة</li>
+                <li>تحسين الأداء وسرعة التحميل</li>
+                <li>تطوير مواقع متوافقة مع جميع الأجهزة</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- العمود الأيسر: كارت الكود + الـ 3 إحصائيات + أيقونات السوشيال -->
+          <div class="about-left">
+            <!-- كارت الكود (يرتفع لفوق ويتوهج بلون الثيم عند الهوفر) -->
+            <div class="code-card">
+              <div class="code-header">
+                <div class="window-dots" aria-hidden="true">
+                  <span class="dot dot-red"></span>
+                  <span class="dot dot-yellow"></span>
+                  <span class="dot dot-green"></span>
+                </div>
+                <span class="code-filename">mohamed.js</span>
+              </div>
+
+              <pre class="code-body" dir="ltr"><code><span class="tok-comment">// من أنا باختصار</span>
+
+<span class="tok-keyword">const</span> <span class="tok-var">mohamed</span> = {
+  <span class="tok-prop">name</span>: <span class="tok-str">"محمد عبده"</span>,
+  <span class="tok-prop">title</span>: <span class="tok-str">"Frontend Developer"</span>,
+  <span class="tok-prop">experience</span>: <span class="tok-num">8</span> + <span class="tok-str">" years"</span>,
+  <span class="tok-prop">location</span>: <span class="tok-str">"Cairo, Egypt 🇪🇬"</span>,
+  <span class="tok-prop">skills</span>: [
+    <span class="tok-str">"React"</span>, <span class="tok-str">"Next.js"</span>,
+    <span class="tok-str">"TypeScript"</span>, <span class="tok-str">"Tailwind"</span>
+  ],
+  <span class="tok-prop">passion</span>: <span class="tok-str">"Creating pixel-perfect UIs"</span>,
+  <span class="tok-prop">available</span>: <span class="tok-bool">true</span>,
+  <span class="tok-prop">hireable</span>: <span class="tok-bool">true</span>
+};
+
+<span class="tok-keyword">export default</span> <span class="tok-var">mohamed</span>;</code></pre>
+            </div>
+
+            <!-- كروت الإحصائيات الـ 3 -->
+            <div class="stats-grid">
+              <div class="stat-card">
+                <span class="stat-number">+50</span>
+                <span class="stat-label">مشروع</span>
+              </div>
+
+              <div class="stat-card">
+                <span class="stat-number">+8</span>
+                <span class="stat-label">سنوات</span>
+              </div>
+
+              <div class="stat-card">
+                <span class="stat-number">+35</span>
+                <span class="stat-label">عميل</span>
+              </div>
+            </div>
+
+            <!-- أيقونات السوشيال ميديا الـ 4 بألوان الهوفر المطلوبة -->
+            <div class="social-links">
+              <!-- GitHub (أخضر عند الهوفر) -->
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-btn social-github" aria-label="GitHub" title="GitHub">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+                </svg>
+              </a>
+
+              <!-- LinkedIn (أزرق عند الهوفر) -->
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-btn social-linkedin" aria-label="LinkedIn" title="LinkedIn">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                </svg>
+              </a>
+
+              <!-- Twitter (لبني عند الهوفر) -->
+              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="social-btn social-twitter" aria-label="Twitter" title="Twitter">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+                </svg>
+              </a>
+
+              <!-- Instagram (لوجو انستجرام بدل الكورة) -->
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-btn social-instagram" aria-label="Instagram" title="Instagram">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================= SKILLS SECTION (المهارات والتقنيات) ================= -->
+    <section class="skills-section" id="skills" data-nav="about">
+      <div class="container">
+        <!-- عنوان السكشن -->
+        <div class="section-header">
+          <span class="section-eyebrow">ما أتقنه</span>
+          <h2 class="section-title">
+            المهارات و <span class="accent-text">التقنيات</span>
+          </h2>
+          <span class="section-underline" aria-hidden="true"></span>
+        </div>
+
+        <!-- الـ 6 كروت الأساسية (مع هوفر البوردر والتوهج بلون الثيم) -->
+        <div class="skills-grid">
+          <!-- 1. React.js -->
+          <div class="skill-card">
+            <div class="skill-card-top">
+              <h3 class="skill-title">React.js</h3>
+              <span class="skill-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="2.1" fill="currentColor" />
+                  <ellipse cx="12" cy="12" rx="10" ry="4.1" stroke="currentColor" stroke-width="1.5" />
+                  <ellipse cx="12" cy="12" rx="10" ry="4.1" transform="rotate(60 12 12)" stroke="currentColor" stroke-width="1.5" />
+                  <ellipse cx="12" cy="12" rx="10" ry="4.1" transform="rotate(120 12 12)" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+              </span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" style="--level: 95%;"></div>
+            </div>
+            <p class="skill-desc">خبرة متقدمة في بناء تطبيقات React معقدة</p>
+          </div>
+
+          <!-- 2. Next.js -->
+          <div class="skill-card">
+            <div class="skill-card-top">
+              <h3 class="skill-title">Next.js</h3>
+              <span class="skill-icon skill-icon-text" aria-hidden="true">N</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" style="--level: 90%;"></div>
+            </div>
+            <p class="skill-desc">تطوير تطبيقات SSR وSSG متقدمة</p>
+          </div>
+
+          <!-- 3. TypeScript -->
+          <div class="skill-card">
+            <div class="skill-card-top">
+              <h3 class="skill-title">TypeScript</h3>
+              <span class="skill-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                  <line x1="14" y1="4" x2="10" y2="20"></line>
+                </svg>
+              </span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" style="--level: 88%;"></div>
+            </div>
+            <p class="skill-desc">كتابة كود آمن ومنظم بشكل احترافي</p>
+          </div>
+
+          <!-- 4. Tailwind CSS -->
+          <div class="skill-card">
+            <div class="skill-card-top">
+              <h3 class="skill-title">Tailwind CSS</h3>
+              <span class="skill-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9.59 4.59A2 2 0 1 1 11 8H2"></path>
+                  <path d="M12.59 19.41A2 2 0 1 0 14 16H2"></path>
+                  <path d="M17.73 7.73A2.5 2.5 0 1 1 19.5 12H2"></path>
+                </svg>
+              </span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" style="--level: 95%;"></div>
+            </div>
+            <p class="skill-desc">تصميم واجهات حديثة بسرعة عالية</p>
+          </div>
+
+          <!-- 5. Node.js -->
+          <div class="skill-card">
+            <div class="skill-card-top">
+              <h3 class="skill-title">Node.js</h3>
+              <span class="skill-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                  <polygon points="12 2 20.5 7 20.5 17 12 22 3.5 17 3.5 7" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                  <text x="12" y="15.2" text-anchor="middle" fill="currentColor" font-size="8.5" font-weight="800" font-family="sans-serif">JS</text>
+                </svg>
+              </span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" style="--level: 82%;"></div>
+            </div>
+            <p class="skill-desc">بناء APIs وخدمات الخلفية</p>
+          </div>
+
+          <!-- 6. Figma -->
+          <div class="skill-card">
+            <div class="skill-card-top">
+              <h3 class="skill-title">Figma</h3>
+              <span class="skill-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 2h3v6H9a3 3 0 0 1 0-6z"></path>
+                  <path d="M12 2h3a3 3 0 1 1 0 6h-3V2z"></path>
+                  <path d="M12 8h3a3 3 0 1 1 0 6h-3V8z"></path>
+                  <path d="M9 8h3v6H9a3 3 0 0 1 0-6z"></path>
+                  <path d="M9 14h3v3a3 3 0 1 1-3-3z"></path>
+                </svg>
+              </span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" style="--level: 85%;"></div>
+            </div>
+            <p class="skill-desc">تصميم واجهات احترافية ونماذج تفاعلية</p>
+          </div>
+        </div>
+
+        <!-- الـ 4 كروت الثابتة تحت (بدون أي هوفر) -->
+        <div class="tools-grid">
+          <!-- HTML5 -->
+          <div class="tool-card">
+            <svg class="tool-logo" width="36" height="36" viewBox="0 0 32 32" aria-hidden="true">
+              <path fill="#e34f26" d="M5 3l2 22.5L16 28l9-2.5L27 3H5z" />
+              <path fill="#ef652a" d="M16 5v20.9l7.3-2L25 5h-9z" />
+              <path fill="#ffffff" d="M16 11.4H11.5l.3 3.4H16v3.1h-4.1l.3 3.2 3.8 1v3.3l-7-2-.8-9.2h-.1L7.6 8.3H16v3.1zm0 6.5h4.1l-.4 4.2-3.7 1v3.3l7-2 .9-9.8H16v3.3zm0-9.6h8.2l-.3 3.1H16V8.3z" />
+            </svg>
+            <span class="tool-name">HTML5</span>
+          </div>
+
+          <!-- CSS3 -->
+          <div class="tool-card">
+            <svg class="tool-logo" width="36" height="36" viewBox="0 0 32 32" aria-hidden="true">
+              <path fill="#264de4" d="M5 3l2 22.5L16 28l9-2.5L27 3H5z" />
+              <path fill="#2965f1" d="M16 5v20.9l7.3-2L25 5h-9z" />
+              <path fill="#ffffff" d="M16 8.3h8.3l-.3 3.1H16V8.3zm0 6.3h7.7l-.9 9.7-6.8 1.9v-3.2l3.8-1 .4-4.2H16v-3.2zm0-3.2H8.4l.3 3.1H16v-3.1zm-4.1 6.3H8.7l.5 5.6 6.8 1.9v-3.2l-3.8-1-.3-3.3z" />
+            </svg>
+            <span class="tool-name">CSS3</span>
+          </div>
+
+          <!-- JavaScript -->
+          <div class="tool-card">
+            <svg class="tool-logo" width="36" height="36" viewBox="0 0 32 32" aria-hidden="true">
+              <rect x="3" y="3" width="26" height="26" rx="2.5" fill="#f7df1e" />
+              <text x="19" y="24.5" text-anchor="middle" fill="#0b1124" font-size="13.5" font-weight="900" font-family="sans-serif">JS</text>
+            </svg>
+            <span class="tool-name">JavaScript</span>
+          </div>
+
+          <!-- Git -->
+          <div class="tool-card">
+            <svg class="tool-logo" width="36" height="36" viewBox="0 0 32 32" aria-hidden="true">
+              <path fill="#f05032" d="M29.4 14.7L17.3 2.6a1.9 1.9 0 0 0-2.6 0l-2.5 2.5 3.2 3.2a2.2 2.2 0 0 1 2.8 2.8l3.1 3.1a2.2 2.2 0 1 1-1.3 1.3l-2.9-2.9v7.6a2.2 2.2 0 1 1-1.8-.1v-7.7a2.2 2.2 0 0 1-1.2-2.9l-3.1-3.1-8.4 8.4a1.9 1.9 0 0 0 0 2.6l12.1 12.1a1.9 1.9 0 0 0 2.6 0l12.1-12.1a1.9 1.9 0 0 0 0-2.6z" />
+            </svg>
+            <span class="tool-name">Git</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= سكاشن تجريبية لباقي الصفحة ================= -->
+    <!-- ================= PORTFOLIO SECTION (معرض المشاريع) ================= -->
+    <section class="portfolio-section" id="portfolio">
+      <div class="container">
+        <!-- عنوان السكشن -->
+        <div class="section-header">
+          <span class="section-eyebrow">أعمالي</span>
+          <h2 class="section-title">
+            معرض <span class="accent-text">المشاريع</span>
+          </h2>
+          <span class="section-underline" aria-hidden="true"></span>
+        </div>
+
+        <!-- أزرار الفلترة -->
+        <div class="portfolio-filters" role="tablist" aria-label="تصنيف المشاريع">
+          <button class="filter-btn active" type="button" data-filter="all">الكل</button>
+          <button class="filter-btn" type="button" data-filter="web">مواقع الويب</button>
+          <button class="filter-btn" type="button" data-filter="app">التطبيقات</button>
+          <button class="filter-btn" type="button" data-filter="design">التصميم</button>
+          <button class="filter-btn" type="button" data-filter="ecommerce">التجارة الإلكترونية</button>
+        </div>
+
+        <!-- شبكة المشاريع (9 مشاريع) -->
+        <div class="portfolio-grid" id="portfolioGrid">
+
+          <!-- 1. متجر إلكتروني متكامل (موقع ويب) -->
+          <article class="project-card" data-category="web">
+            <div class="project-image-wrap">
+              <!-- غيّر رابط الصورة بصورتك -->
+              <img
+                src="imges/portfolio-1-BBJ9HaD5.png"
+                alt="متجر إلكتروني متكامل"
+                class="project-img"
+              />
+              <div class="project-img-overlay" aria-hidden="true"></div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-category">موقع ويب</span>
+                <div class="project-actions">
+                  <a href="#" class="project-action-btn" aria-label="معاينة المشروع" title="معاينة">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 5C6.5 5 2 9.2 1 12c1 2.8 5.5 7 11 7s10-4.2 11-7c-1-2.8-5.5-7-11-7zm0 11.5A4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/>
+                    </svg>
+                  </a>
+                  <a href="#" class="project-action-btn" aria-label="كود المشروع على GitHub" title="GitHub">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+              <h3 class="project-title">متجر إلكتروني متكامل</h3>
+              <p class="project-desc">منصة تجارة إلكترونية حديثة مع نظام دفع آمن وإدارة المنتجات</p>
+              <div class="project-tags">
+                <span class="project-tag">React</span>
+                <span class="project-tag">Node.js</span>
+                <span class="project-tag">MongoDB</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. تطبيق إدارة المهام (تطبيق) -->
+          <article class="project-card" data-category="app">
+            <div class="project-image-wrap">
+              <!-- غيّر رابط الصورة بصورتك -->
+              <img
+                src="imges/portfolio-2-F8b-iTfx.png"
+                alt="تطبيق إدارة المهام"
+                class="project-img"
+              />
+              <div class="project-img-overlay" aria-hidden="true"></div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-category">تطبيق</span>
+                <div class="project-actions">
+                  <a href="#" class="project-action-btn" aria-label="معاينة المشروع" title="معاينة">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 5C6.5 5 2 9.2 1 12c1 2.8 5.5 7 11 7s10-4.2 11-7c-1-2.8-5.5-7-11-7zm0 11.5A4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/>
+                    </svg>
+                  </a>
+                  <a href="#" class="project-action-btn" aria-label="كود المشروع على GitHub" title="GitHub">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+              <h3 class="project-title">تطبيق إدارة المهام</h3>
+              <p class="project-desc">تطبيق ويب تفاعلي لإدارة المهام مع ميزات التعاون الجماعي</p>
+              <div class="project-tags">
+                <span class="project-tag">Vue.js</span>
+                <span class="project-tag">Firebase</span>
+                <span class="project-tag">Tailwind</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. موقع شخصي إبداعي (تصميم) -->
+          <article class="project-card" data-category="design">
+            <div class="project-image-wrap">
+              <!-- غيّر رابط الصورة بصورتك -->
+              <img
+                src="imges/portfolio-3-CorL6bc5.png"
+                alt="موقع شخصي إبداعي"
+                class="project-img"
+              />
+              <div class="project-img-overlay" aria-hidden="true"></div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-category">تصميم</span>
+                <div class="project-actions">
+                  <a href="#" class="project-action-btn" aria-label="معاينة التصميم" title="معاينة">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 5C6.5 5 2 9.2 1 12c1 2.8 5.5 7 11 7s10-4.2 11-7c-1-2.8-5.5-7-11-7zm0 11.5A4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/>
+                    </svg>
+                  </a>
+                  <a href="#" class="project-action-btn" aria-label="ملف Figma" title="Figma">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M9 2h3v6H9a3 3 0 0 1 0-6z"></path>
+                      <path d="M12 2h3a3 3 0 1 1 0 6h-3V2z"></path>
+                      <path d="M12 8h3a3 3 0 1 1 0 6h-3V8z"></path>
+                      <path d="M9 8h3v6H9a3 3 0 0 1 0-6z"></path>
+                      <path d="M9 14h3v3a3 3 0 1 1-3-3z"></path>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+              <h3 class="project-title">موقع شخصي إبداعي</h3>
+              <p class="project-desc">تصميم موقع شخصي بأسلوب عصري وألوان جريئة</p>
+              <div class="project-tags">
+                <span class="project-tag">Figma</span>
+                <span class="project-tag">UI/UX</span>
+                <span class="project-tag">Prototype</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. موقع شركة استشارية (موقع ويب) -->
+          <article class="project-card" data-category="web">
+            <div class="project-image-wrap">
+              <!-- غيّر رابط الصورة بصورتك -->
+              <img
+                src="imges/portfolio-4-TS862Pxr.png"
+                alt="موقع شركة استشارية"
+                class="project-img"
+              />
+              <div class="project-img-overlay" aria-hidden="true"></div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-category">موقع ويب</span>
+                <div class="project-actions">
+                  <a href="#" class="project-action-btn" aria-label="معاينة المشروع" title="معاينة">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 5C6.5 5 2 9.2 1 12c1 2.8 5.5 7 11 7s10-4.2 11-7c-1-2.8-5.5-7-11-7zm0 11.5A4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/>
+                    </svg>
+                  </a>
+                  <a href="#" class="project-action-btn" aria-label="كود المشروع على GitHub" title="GitHub">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+              <h3 class="project-title">موقع شركة استشارية</h3>
+              <p class="project-desc">موقع احترافي لشركة استشارات مع نظام حجز المواعيد</p>
+              <div class="project-tags">
+                <span class="project-tag">Next.js</span>
+                <span class="project-tag">TypeScript</span>
+                <span class="project-tag">Prisma</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. لوحة تحليلات اجتماعية (تطبيق) -->
+          <article class="project-card" data-category="app">
+            <div class="project-image-wrap">
+              <!-- غيّر رابط الصورة بصورتك -->
+              <img
+                src="imges/portfolio-5-CA5zqLPi.png"
+                alt="لوحة تحليلات اجتماعية"
+                class="project-img"
+              />
+              <div class="project-img-overlay" aria-hidden="true"></div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-category">تطبيق</span>
+                <div class="project-actions">
+                  <a href="#" class="project-action-btn" aria-label="معاينة المشروع" title="معاينة">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 5C6.5 5 2 9.2 1 12c1 2.8 5.5 7 11 7s10-4.2 11-7c-1-2.8-5.5-7-11-7zm0 11.5A4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/>
+                    </svg>
+                  </a>
+                  <a href="#" class="project-action-btn" aria-label="كود المشروع على GitHub" title="GitHub">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+              <h3 class="project-title">لوحة تحليلات اجتماعية</h3>
+              <p class="project-desc">منصة تحليل وإدارة حسابات التواصل الاجتماعي</p>
+              <div class="project-tags">
+                <span class="project-tag">React</span>
+                <span class="project-tag">Chart.js</span>
+                <span class="project-tag">API</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. متجر أزياء فاخر (تجارة إلكترونية) -->
+          <article class="project-card" data-category="ecommerce">
+            <div class="project-image-wrap">
+              <!-- غيّر رابط الصورة بصورتك -->
+              <img
+                src="imges/portfolio-6-BG34qIjS.png"
+                alt="متجر أزياء فاخر"
+                class="project-img"
+              />
+              <div class="project-img-overlay" aria-hidden="true"></div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-category">تجارة</span>
+                <div class="project-actions">
+                  <a href="#" class="project-action-btn" aria-label="معاينة المشروع" title="معاينة">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 5C6.5 5 2 9.2 1 12c1 2.8 5.5 7 11 7s10-4.2 11-7c-1-2.8-5.5-7-11-7zm0 11.5A4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/>
+                    </svg>
+                  </a>
+                  <a href="#" class="project-action-btn" aria-label="كود المشروع على GitHub" title="GitHub">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+              <h3 class="project-title">متجر أزياء فاخر</h3>
+              <p class="project-desc">منصة تسوق راقية للأزياء مع تجربة مستخدم استثنائية</p>
+              <div class="project-tags">
+                <span class="project-tag">Next.js</span>
+                <span class="project-tag">Stripe</span>
+                <span class="project-tag">Sanity</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 7. موقع مطعم وتوصيل (موقع ويب) -->
+          <article class="project-card" data-category="web">
+            <div class="project-image-wrap">
+              <!-- غيّر رابط الصورة بصورتك -->
+              <img
+                src="imges/portfolio-7-D_mGnQLw.png"
+                alt="موقع مطعم وتوصيل"
+                class="project-img"
+              />
+              <div class="project-img-overlay" aria-hidden="true"></div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-category">موقع ويب</span>
+                <div class="project-actions">
+                  <a href="#" class="project-action-btn" aria-label="معاينة المشروع" title="معاينة">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 5C6.5 5 2 9.2 1 12c1 2.8 5.5 7 11 7s10-4.2 11-7c-1-2.8-5.5-7-11-7zm0 11.5A4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/>
+                    </svg>
+                  </a>
+                  <a href="#" class="project-action-btn" aria-label="كود المشروع على GitHub" title="GitHub">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+              <h3 class="project-title">موقع مطعم وتوصيل</h3>
+              <p class="project-desc">منصة طلب طعام مع نظام توصيل وتتبع الطلبات</p>
+              <div class="project-tags">
+                <span class="project-tag">React</span>
+                <span class="project-tag">Express</span>
+                <span class="project-tag">PostgreSQL</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 8. تطبيق لياقة بدنية (تطبيق) -->
+          <article class="project-card" data-category="app">
+            <div class="project-image-wrap">
+              <!-- غيّر رابط الصورة بصورتك -->
+              <img
+                src="imges/portfolio-8-DmiljHRz.png"
+                alt="تطبيق لياقة بدنية"
+                class="project-img"
+              />
+              <div class="project-img-overlay" aria-hidden="true"></div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-category">تطبيق</span>
+                <div class="project-actions">
+                  <a href="#" class="project-action-btn" aria-label="معاينة المشروع" title="معاينة">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 5C6.5 5 2 9.2 1 12c1 2.8 5.5 7 11 7s10-4.2 11-7c-1-2.8-5.5-7-11-7zm0 11.5A4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/>
+                    </svg>
+                  </a>
+                  <a href="#" class="project-action-btn" aria-label="كود المشروع على GitHub" title="GitHub">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+              <h3 class="project-title">تطبيق لياقة بدنية</h3>
+              <p class="project-desc">تطبيق متكامل لتتبع التمارين والتغذية والتقدم</p>
+              <div class="project-tags">
+                <span class="project-tag">React Native</span>
+                <span class="project-tag">Redux</span>
+                <span class="project-tag">Firebase</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 9. تصميم تطبيق جوال (تصميم) -->
+          <article class="project-card" data-category="design">
+            <div class="project-image-wrap">
+              <!-- غيّر رابط الصورة بصورتك -->
+              <img
+                src="imges/portfolio-9-BwS52lpH.png"
+                alt="تصميم تطبيق جوال"
+                class="project-img"
+              />
+              <div class="project-img-overlay" aria-hidden="true"></div>
+            </div>
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-category">تصميم</span>
+                <div class="project-actions">
+                  <a href="#" class="project-action-btn" aria-label="معاينة التصميم" title="معاينة">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 5C6.5 5 2 9.2 1 12c1 2.8 5.5 7 11 7s10-4.2 11-7c-1-2.8-5.5-7-11-7zm0 11.5A4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/>
+                    </svg>
+                  </a>
+                  <a href="#" class="project-action-btn" aria-label="ملف Figma" title="Figma">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M9 2h3v6H9a3 3 0 0 1 0-6z"></path>
+                      <path d="M12 2h3a3 3 0 1 1 0 6h-3V2z"></path>
+                      <path d="M12 8h3a3 3 0 1 1 0 6h-3V8z"></path>
+                      <path d="M9 8h3v6H9a3 3 0 0 1 0-6z"></path>
+                      <path d="M9 14h3v3a3 3 0 1 1-3-3z"></path>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+              <h3 class="project-title">تصميم تطبيق جوال</h3>
+              <p class="project-desc">تصميم UI/UX كامل لتطبيق جوال متعدد الوظائف</p>
+              <div class="project-tags">
+                <span class="project-tag">Figma</span>
+                <span class="project-tag">Adobe XD</span>
+                <span class="project-tag">Sketch</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- الزرار السفلي (يطلع لفوق فقط عند الهوفر) -->
+        <div class="portfolio-cta-wrap">
+          <a href="#contact" class="portfolio-cta-btn">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19.5 4.5c-3.2-.2-6.7.9-9.2 3.4L7.7 10.5l-3.2.5c-.4.1-.7.4-.8.8l-.6 2.6c-.1.4.2.8.6.8l2.7.2 2.4 2.4.2 2.7c0 .4.4.7.8.6l2.6-.6c.4-.1.7-.4.8-.8l.5-3.2 2.6-2.6c2.5-2.5 3.6-6 3.4-9.2 0-.4-.3-.7-.7-.7zm-4.9 6.6a1.6 1.6 0 1 1 0-3.2 1.6 1.6 0 0 1 0 3.2z"/>
+            </svg>
+            <span>لنبدأ مشروعك القادم</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+   <!-- ================= EXPERIENCE SECTION (الخبرة العملية) ================= -->
+    <section class="experience-section" id="experience">
+      <div class="container">
+        <!-- عنوان السكشن -->
+        <div class="section-header">
+          <span class="section-eyebrow">مسيرتي المهنية</span>
+          <h2 class="section-title">
+            الخبرة <span class="accent-text">العملية</span>
+          </h2>
+          <span class="section-underline" aria-hidden="true"></span>
+        </div>
+
+        <!-- الخط الزمني (4 كروت متبادلة يمين وشمال) -->
+        <div class="timeline">
+
+          <!-- 1. مطور واجهات أمامية أول (يمين) -->
+          <div class="timeline-item timeline-right">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <article class="timeline-card">
+              <div class="timeline-card-top">
+                <span class="timeline-date">2022 - الآن</span>
+                <span class="timeline-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20 7h-4V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2zM10 5h4v2h-4V5z"/>
+                  </svg>
+                </span>
+              </div>
+
+              <h3 class="timeline-role">مطور واجهات أمامية أول</h3>
+              <p class="timeline-company">شركة التقنية المتقدمة</p>
+              <p class="timeline-desc">
+                قيادة فريق من 5 مطورين في بناء تطبيقات ويب معقدة باستخدام React و Next.js.
+                تحسين أداء التطبيقات بنسبة 40% وتطوير نظام تصميم شامل.
+              </p>
+
+              <div class="timeline-tags">
+                <span class="timeline-tag">React</span>
+                <span class="timeline-tag">Next.js</span>
+                <span class="timeline-tag">TypeScript</span>
+                <span class="timeline-tag">Team Lead</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- 2. مطور Full Stack (شمال) -->
+          <div class="timeline-item timeline-left">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <article class="timeline-card">
+              <div class="timeline-card-top">
+                <span class="timeline-date">2020 - 2022</span>
+                <span class="timeline-icon" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+                    <line x1="2" y1="20" x2="22" y2="20"></line>
+                    <polyline points="10 8 8 10 10 12"></polyline>
+                    <polyline points="14 8 16 10 14 12"></polyline>
+                  </svg>
+                </span>
+              </div>
+
+              <h3 class="timeline-role">مطور Full Stack</h3>
+              <p class="timeline-company">استوديو الإبداع الرقمي</p>
+              <p class="timeline-desc">
+                تطوير أكثر من 25 موقع ويب وتطبيق للعملاء. العمل على مشاريع متنوعة من التجارة
+                الإلكترونية إلى المنصات التعليمية باستخدام MERN Stack.
+              </p>
+
+              <div class="timeline-tags">
+                <span class="timeline-tag">MongoDB</span>
+                <span class="timeline-tag">Express</span>
+                <span class="timeline-tag">React</span>
+                <span class="timeline-tag">Node.js</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- 3. مطور واجهات أمامية (يمين) -->
+          <div class="timeline-item timeline-right">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <article class="timeline-card">
+              <div class="timeline-card-top">
+                <span class="timeline-date">2019 - 2020</span>
+                <span class="timeline-icon" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                    <line x1="14" y1="4" x2="10" y2="20"></line>
+                  </svg>
+                </span>
+              </div>
+
+              <h3 class="timeline-role">مطور واجهات أمامية</h3>
+              <p class="timeline-company">وكالة التسويق الرقمي</p>
+              <p class="timeline-desc">
+                تطوير واجهات مستخدم تفاعلية ومتجاوبة لحملات تسويقية متعددة. التعاون مع
+                فريق التصميم لتحويل النماذج إلى تطبيقات عملية.
+              </p>
+
+              <div class="timeline-tags">
+                <span class="timeline-tag">HTML/CSS</span>
+                <span class="timeline-tag">JavaScript</span>
+                <span class="timeline-tag">jQuery</span>
+                <span class="timeline-tag">Bootstrap</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- 4. متدرب تطوير ويب (شمال) -->
+          <div class="timeline-item timeline-left">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <article class="timeline-card">
+              <div class="timeline-card-top">
+                <span class="timeline-date">2018 - 2019</span>
+                <span class="timeline-icon" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 13.2L5 12.4v3.8c0 1.8 3.1 3.3 7 3.3s7-1.5 7-3.3v-3.8l-7 3.8z"/>
+                  </svg>
+                </span>
+              </div>
+
+              <h3 class="timeline-role">متدرب تطوير ويب</h3>
+              <p class="timeline-company">شركة البرمجيات الذكية</p>
+              <p class="timeline-desc">
+                برنامج تدريبي مكثف لمدة عام في تطوير الويب. تعلم أساسيات البرمجة وأفضل
+                الممارسات والعمل على مشاريع حقيقية تحت إشراف مطورين محترفين.
+              </p>
+
+              <div class="timeline-tags">
+                <span class="timeline-tag">Git</span>
+                <span class="timeline-tag">APIs</span>
+                <span class="timeline-tag">Responsive Design</span>
+              </div>
+            </article>
+          </div>
+
+        </div>
+
+        <!-- الـ 3 كروت الثابتة تحت (بدون أي هوفر) -->
+        <div class="experience-highlights">
+          <!-- 1. شهادات معتمدة -->
+          <div class="highlight-card">
+            <div class="highlight-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="5"></circle>
+                <path d="M8.5 12.5L7 22l5-3 5 3-1.5-9.5"></path>
+              </svg>
+            </div>
+            <h3 class="highlight-title">شهادات معتمدة</h3>
+            <p class="highlight-desc">
+              AWS Certified Developer<br />
+              Google UX Design Professional
+            </p>
+          </div>
+
+          <!-- 2. فرق العمل -->
+          <div class="highlight-card">
+            <div class="highlight-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+              </svg>
+            </div>
+            <h3 class="highlight-title">فرق العمل</h3>
+            <p class="highlight-desc">
+              خبرة في العمل مع فرق متعددة<br />
+              التخصصات والثقافات
+            </p>
+          </div>
+
+          <!-- 3. الابتكار -->
+          <div class="highlight-card">
+            <div class="highlight-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/>
+              </svg>
+            </div>
+            <h3 class="highlight-title">الابتكار</h3>
+            <p class="highlight-desc">
+              دائماً أبحث عن طرق جديدة<br />
+              لحل المشاكل التقنية
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+   <!-- ================= TESTIMONIALS SECTION (ماذا يقول العملاء) ================= -->
+    <section class="testimonials-section" id="testimonials">
+      <div class="container">
+        <!-- عنوان السكشن -->
+        <div class="section-header">
+          <span class="section-eyebrow">آراء العملاء</span>
+          <h2 class="section-title">
+            ماذا يقول <span class="accent-text">العملاء</span>
+          </h2>
+          <span class="section-underline" aria-hidden="true"></span>
+        </div>
+
+        <!-- السلايدر (الأسهم + الـ 6 كروت) -->
+        <div class="testimonials-slider">
+          <!-- السهم اليمين (الكارت السابق) -->
+          <button
+            class="slider-arrow slider-prev"
+            id="testimonialPrev"
+            type="button"
+            aria-label="التوصية السابقة"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+
+          <!-- نافذة عرض الكروت -->
+          <div class="testimonials-viewport" id="testimonialsViewport">
+            <div class="testimonials-track" id="testimonialsTrack">
+
+              <!-- 1. أحمد السعيد -->
+              <article class="testimonial-card">
+                <div class="testimonial-head">
+                  <!-- غيّر رابط الصورة لو حابب -->
+                  <img
+                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80"
+                    alt="أحمد السعيد"
+                    class="client-avatar"
+                  />
+                  <div class="client-info">
+                    <h3 class="client-name">أحمد السعيد</h3>
+                    <p class="client-role">مدير شركة التقنية الحديثة</p>
+                  </div>
+                </div>
+                <div class="testimonial-stars" aria-label="تقييم 5 من 5">
+                  <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                </div>
+                <p class="testimonial-quote">
+                  "شغل محمد معانا كان حاجة تانية خالص. قدم حلول مبتكرة لكل المشاكل اللي واجهتنا. الموقع اللي عمله عدى كل توقعاتنا في التصميم والأداء"
+                </p>
+              </article>
+
+              <!-- 2. سيف أسامة -->
+              <article class="testimonial-card">
+                <div class="testimonial-head">
+                  <img
+                    src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80"
+                    alt="سيف أسامة"
+                    class="client-avatar"
+                  />
+                  <div class="client-info">
+                    <h3 class="client-name">سيف أسامة</h3>
+                    <p class="client-role">ميديا باير</p>
+                  </div>
+                </div>
+                <div class="testimonial-stars" aria-label="تقييم 5 من 5">
+                  <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                </div>
+                <p class="testimonial-quote">
+                  "المتجر بتاعنا بقى محترف ومريح جداً في الاستخدام. مبيعاتنا زادت 60% في أول شهر. شكراً يا محمد على المجهود الجبار!"
+                </p>
+              </article>
+
+              <!-- 3. خالد صلاح -->
+              <article class="testimonial-card">
+                <div class="testimonial-head">
+                  <img
+                    src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=200&q=80"
+                    alt="خالد صلاح"
+                    class="client-avatar"
+                  />
+                  <div class="client-info">
+                    <h3 class="client-name">خالد صلاح</h3>
+                    <p class="client-role">مدير تطوير الأعمال</p>
+                  </div>
+                </div>
+                <div class="testimonial-stars" aria-label="تقييم 5 من 5">
+                  <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                </div>
+                <p class="testimonial-quote">
+                  "شغل محترفين بجد ومواعيد مظبوطة. التطبيق اللي عمله لنا شغال زي الفل على كل الأجهزة. بنصح بيه جداً لأي مشروع"
+                </p>
+              </article>
+
+              <!-- 4. أحمد الرفاعي -->
+              <article class="testimonial-card">
+                <div class="testimonial-head">
+                  <img
+                    src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=200&q=80"
+                    alt="أحمد الرفاعي"
+                    class="client-avatar"
+                  />
+                  <div class="client-info">
+                    <h3 class="client-name">أحمد الرفاعي</h3>
+                    <p class="client-role">جرافيك ديزاينر</p>
+                  </div>
+                </div>
+                <div class="testimonial-stars" aria-label="تقييم 5 من 5">
+                  <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                </div>
+                <p class="testimonial-quote">
+                  "تجربة ممتازة من الأول للآخر. محمد سمع طلباتنا كويس وقدم أفكار برة الصندوق. الموقع الجديد عجب العملاء جداً"
+                </p>
+              </article>
+
+              <!-- 5. عمر عادل -->
+              <article class="testimonial-card">
+                <div class="testimonial-head">
+                  <img
+                    src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=200&q=80"
+                    alt="عمر عادل"
+                    class="client-avatar"
+                  />
+                  <div class="client-info">
+                    <h3 class="client-name">عمر عادل</h3>
+                    <p class="client-role">مؤسس شركة ناشئة</p>
+                  </div>
+                </div>
+                <div class="testimonial-stars" aria-label="تقييم 5 من 5">
+                  <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                </div>
+                <p class="testimonial-quote">
+                  "محمد ساعدنا نحول الفكرة لواقع. الـ MVP اللي عمله كان ممتاز عشان نجذب مستثمرين. شطارة تقنية وإبداع ملوش حل"
+                </p>
+              </article>
+
+              <!-- 6. كريم ياسر -->
+              <article class="testimonial-card">
+                <div class="testimonial-head">
+                  <img
+                    src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=200&q=80"
+                    alt="كريم ياسر"
+                    class="client-avatar"
+                  />
+                  <div class="client-info">
+                    <h3 class="client-name">كريم ياسر</h3>
+                    <p class="client-role">دكتور صيدلي</p>
+                  </div>
+                </div>
+                <div class="testimonial-stars" aria-label="تقييم 5 من 5">
+                  <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                </div>
+                <p class="testimonial-quote">
+                  "الشغل مع محمد كان مريح ومنظم جداً. دايماً بيبعت تحديثات وبيرد بسرعة على أي تعديل. النتيجة النهائية أحسن من اللي كنا متخيلينه"
+                </p>
+              </article>
+
+            </div>
+          </div>
+
+          <!-- السهم الشمال (الكارت التالي) -->
+          <button
+            class="slider-arrow slider-next"
+            id="testimonialNext"
+            type="button"
+            aria-label="التوصية التالية"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+        </div>
+
+        <!-- النقط السفلية (4 نقط على الديسكتوب) -->
+        <div class="slider-dots" id="testimonialDots" role="tablist" aria-label="مؤشرات آراء العملاء"></div>
+
+        <!-- بانر التواصل السفلي -->
+        <div class="testimonials-cta">
+          <h3 class="cta-heading">جاهز تبدأ مشروعك؟</h3>
+          <p class="cta-subtext">
+            خلينا نتعاون ونحول فكرتك لواقع رقمي مميز يبهر عملاءك
+          </p>
+          <div class="cta-actions">
+            <a href="#contact" class="cta-btn cta-btn-primary">
+              <span>تواصل معي الآن</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path>
+              </svg>
+            </a>
+
+            <a href="#portfolio" class="cta-btn cta-btn-outline">
+              <span>شاهد المزيد من الأعمال</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- شريط الإنجازات والأرقام (4 عناصر أسفل التوصيات) -->
+      <div class="achievements-strip">
+        <div class="container">
+          <div class="achievements-grid">
+            <!-- 1. +50 مشروع مكتمل -->
+            <div class="achievement-item">
+              <div class="achievement-icon" aria-hidden="true">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+                  <rect x="2" y="4" width="6.5" height="5.5" rx="1.3" />
+                  <rect x="15.5" y="4" width="6.5" height="5.5" rx="1.3" />
+                  <rect x="9" y="14.5" width="6.5" height="5.5" rx="1.3" />
+                  <path d="M8.5 6.8h7M6.5 9.5l3.5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                </svg>
+              </div>
+              <span class="achievement-number">+50</span>
+              <span class="achievement-label">مشروع مكتمل</span>
+            </div>
+
+            <!-- 2. +35 عميل سعيد -->
+            <div class="achievement-item">
+              <div class="achievement-icon" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                </svg>
+              </div>
+              <span class="achievement-number">+35</span>
+              <span class="achievement-label">عميل سعيد</span>
+            </div>
+
+            <!-- 3. +8 سنوات خبرة -->
+            <div class="achievement-item">
+              <div class="achievement-icon" aria-hidden="true">
+                <svg width="30" height="30" viewBox="0 0 24 24">
+                  <defs>
+                    <mask id="clockCutout">
+                      <rect width="24" height="24" fill="white" />
+                      <path d="M12 7v5l3.4 2.1" fill="none" stroke="black" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+                    </mask>
+                  </defs>
+                  <circle cx="12" cy="12" r="10" fill="currentColor" mask="url(#clockCutout)" />
+                </svg>
+              </div>
+              <span class="achievement-number">+8</span>
+              <span class="achievement-label">سنوات خبرة</span>
+            </div>
+
+            <!-- 4. +12 جائزة وتقدير -->
+            <div class="achievement-item">
+              <div class="achievement-icon" aria-hidden="true">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/>
+                </svg>
+              </div>
+              <span class="achievement-number">+12</span>
+              <span class="achievement-label">جائزة وتقدير</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+   <!-- ================= CONTACT SECTION (تواصل معي - يلا نبدأ مشروعك) ================= -->
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <!-- عنوان السكشن -->
+        <div class="section-header contact-header">
+          <span class="section-eyebrow">تواصل معي</span>
+          <h2 class="section-title">
+            يلا نبدأ <span class="accent-text">مشروعك</span>
+          </h2>
+          <span class="section-underline" aria-hidden="true"></span>
+          <p class="contact-subtitle">
+            عندك فكرة مشروع؟ تعالى نتكلم ونحولها لواقع
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- العمود الأيمن: 3 كروت التواصل + كارت تابعني على -->
+          <div class="contact-info-col">
+            <!-- 1. البريد الإلكتروني -->
+            <a href="mailto:mohamed@example.com" class="contact-info-card">
+              <div class="contact-icon-box" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+                </svg>
+              </div>
+              <div class="contact-info-text">
+                <span class="contact-label">البريد الإلكتروني</span>
+                <strong class="contact-value" dir="ltr">mohamed@example.com</strong>
+                <span class="contact-note">جاهز للرد خلال 24 ساعة</span>
+              </div>
+            </a>
+
+            <!-- 2. رقم الهاتف -->
+            <a href="tel:+201012345678" class="contact-info-card">
+              <div class="contact-icon-box" aria-hidden="true">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/>
+                </svg>
+              </div>
+              <div class="contact-info-text">
+                <span class="contact-label">رقم الهاتف</span>
+                <strong class="contact-value" dir="ltr">+20 10 1234 5678</strong>
+                <span class="contact-note">متاح من 9 صباحاً - 5 مساءً</span>
+              </div>
+            </a>
+
+            <!-- 3. الموقع -->
+            <div class="contact-info-card">
+              <div class="contact-icon-box" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+                </svg>
+              </div>
+              <div class="contact-info-text">
+                <span class="contact-label">الموقع</span>
+                <strong class="contact-value">القاهرة، مصر</strong>
+                <span class="contact-note">متاح للعمل عن بعد</span>
+              </div>
+            </div>
+
+            <!-- كارت تابعني على -->
+            <div class="contact-social-box">
+              <h3 class="social-box-title">تابعني على</h3>
+              <div class="contact-social-list">
+                <!-- GitHub -->
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="contact-social-btn" aria-label="GitHub" title="GitHub">
+                  <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+                  </svg>
+                </a>
+
+                <!-- LinkedIn -->
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="contact-social-btn" aria-label="LinkedIn" title="LinkedIn">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                  </svg>
+                </a>
+
+                <!-- Twitter -->
+                <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="contact-social-btn" aria-label="Twitter" title="Twitter">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+                  </svg>
+                </a>
+
+                <!-- Instagram -->
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="contact-social-btn" aria-label="Instagram" title="Instagram">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                  </svg>
+                </a>
+
+                <!-- Behance -->
+                <a href="https://behance.net" target="_blank" rel="noopener noreferrer" class="contact-social-btn" aria-label="Behance" title="Behance">
+                  <span class="behance-text">Bē</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- العمود الأيسر: فورم التواصل -->
+          <div class="contact-form-card">
+            <form class="contact-form" id="contactForm" novalidate>
+              <!-- الاسم الكامل -->
+              <div class="form-group">
+                <label for="fullName" class="form-label">الاسم الكامل</label>
+                <input
+                  type="text"
+                  id="fullName"
+                  name="fullName"
+                  class="form-input"
+                  placeholder="أدخل اسمك الكامل"
+                  required
+                />
+              </div>
+
+              <!-- البريد الإلكتروني -->
+              <div class="form-group">
+                <label for="email" class="form-label">البريد الإلكتروني</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  class="form-input"
+                  placeholder="example@email.com"
+                  required
+                />
+              </div>
+
+              <!-- رقم الهاتف -->
+              <div class="form-group">
+                <label for="phone" class="form-label">رقم الهاتف</label>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  class="form-input input-ltr"
+                  placeholder="+20 10 XXXX XXXX"
+                  dir="ltr"
+                />
+              </div>
+
+              <!-- نوع المشروع (قايمة منسدلة مخصصة) -->
+              <div class="form-group">
+                <span class="form-label" id="projectTypeLabel">نوع المشروع</span>
+                <div class="custom-select" data-select="projectType">
+                  <input type="hidden" name="projectType" value="" />
+                  <button
+                    type="button"
+                    class="select-trigger"
+                    aria-labelledby="projectTypeLabel"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                  >
+                    <span class="select-value is-placeholder">اختر نوع المشروع</span>
+                    <svg class="select-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </button>
+                  <ul class="select-menu" role="listbox">
+                    <li class="select-option" role="option" data-value="موقع ويب">موقع ويب</li>
+                    <li class="select-option" role="option" data-value="تطبيق ويب">تطبيق ويب</li>
+                    <li class="select-option" role="option" data-value="تطبيق جوال">تطبيق جوال</li>
+                    <li class="select-option" role="option" data-value="تصميم UI/UX">تصميم UI/UX</li>
+                    <li class="select-option" role="option" data-value="استشارات تقنية">استشارات تقنية</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- الميزانية المتوقعة (قايمة منسدلة مخصصة) -->
+              <div class="form-group">
+                <span class="form-label" id="budgetLabel">الميزانية المتوقعة</span>
+                <div class="custom-select" data-select="budget">
+                  <input type="hidden" name="budget" value="" />
+                  <button
+                    type="button"
+                    class="select-trigger"
+                    aria-labelledby="budgetLabel"
+                    aria-haspopup="listbox"
+                    aria-expanded="false"
+                  >
+                    <span class="select-value is-placeholder">اختر الميزانية</span>
+                    <svg class="select-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </button>
+                  <ul class="select-menu" role="listbox">
+                    <li class="select-option" role="option" data-value="أقل من 20,000 جنيه">أقل من 20,000 جنيه</li>
+                    <li class="select-option" role="option" data-value="20,000 - 50,000 جنيه">20,000 - 50,000 جنيه</li>
+                    <li class="select-option" role="option" data-value="50,000 - 100,000 جنيه">50,000 - 100,000 جنيه</li>
+                    <li class="select-option" role="option" data-value="أكثر من 100,000 جنيه">أكثر من 100,000 جنيه</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- تفاصيل المشروع -->
+              <div class="form-group">
+                <label for="projectDetails" class="form-label">تفاصيل المشروع</label>
+                <textarea
+                  id="projectDetails"
+                  name="projectDetails"
+                  class="form-textarea"
+                  rows="5"
+                  placeholder="احكيلي تفاصيل مشروعك..."
+                  required
+                ></textarea>
+              </div>
+
+              <!-- زرار الإرسال -->
+              <button type="submit" class="submit-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path>
+                </svg>
+                <span>ابعت الرسالة</span>
+              </button>
+
+              <!-- رسالة حالة الإرسال -->
+              <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- العمود الأيمن: اللوجو + النبذة + كارت الـ CV + المشروع الحالي -->
+        <div class="footer-brand-col">
+          <a href="#home" class="brand footer-brand">
+            <span class="brand-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+                <line x1="14" y1="4" x2="10" y2="20"></line>
+              </svg>
+            </span>
+            <span class="brand-name">محمد عبده</span>
+          </a>
+
+          <p class="footer-bio">
+            أؤمن بأن البرمجة فن. هدفي مش بس كتابة كود، بل خلق تجربة مستخدم سلسة
+            بتسيب أثر. بدمج التصميم الجمالي مع الأداء القوي عشان أقدم منتج نهائي متكامل.
+          </p>
+
+          <!-- كارت تحميل السيرة الذاتية (استبدل # بمسار ملف الـ CV بتاعك) -->
+          <a href="#" download class="cv-card">
+            <div class="cv-card-right">
+              <span class="cv-icon-box" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 13.5V12h-2v3.5H8.5L12 19l3.5-3.5H13zM13 9V3.5L18.5 9H13z"/>
+                </svg>
+              </span>
+              <div class="cv-text">
+                <span class="cv-eyebrow">تعرف على خبراتي</span>
+                <strong class="cv-title">حمل السيرة الذاتية (CV)</strong>
+              </div>
+            </div>
+            <svg class="cv-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+          </a>
+
+          <!-- المشروع الحالي -->
+          <div class="footer-current-work">
+            <span class="work-dot" aria-hidden="true"></span>
+            <span class="work-label">أعمل حالياً على:</span>
+            <a href="#portfolio" class="work-project">مشروع SaaS لإدارة الفريق</a>
+          </div>
+        </div>
+
+        <!-- العمود الأوسط: روابط سريعة -->
+        <div class="footer-col">
+          <h3 class="footer-heading">روابط سريعة</h3>
+          <ul class="footer-list">
+            <li><a href="#home" class="footer-link">الرئيسية</a></li>
+            <li><a href="#about" class="footer-link">عني</a></li>
+            <li><a href="#portfolio" class="footer-link">الأعمال</a></li>
+            <li><a href="#experience" class="footer-link">الخبرة</a></li>
+            <li><a href="#testimonials" class="footer-link">التوصيات</a></li>
+            <li><a href="#contact" class="footer-link">تواصل</a></li>
+          </ul>
+        </div>
+
+        <!-- العمود الأيسر: الخدمات -->
+        <div class="footer-col">
+          <h3 class="footer-heading">الخدمات</h3>
+          <ul class="footer-list">
+            <li><span class="footer-service">تطوير الويب</span></li>
+            <li><span class="footer-service">تطوير التطبيقات</span></li>
+            <li><span class="footer-service">تصميم UI/UX</span></li>
+            <li><span class="footer-service">الاستشارات التقنية</span></li>
+            <li><span class="footer-service">تحسين الأداء</span></li>
+            <li><span class="footer-service">الصيانة والدعم</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- الشريط السفلي وحقوق الملكية -->
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2025 محمد عبده. جميع الحقوق محفوظة.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

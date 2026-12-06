@@ -1,0 +1,3240 @@
+/* ================= المتغيرات والألوان ================= */
+:root {
+  --font-main: "Tajawal", sans-serif;
+
+  /* اللون الأساسي الافتراضي (بنفسجي) */
+  --accent-1: #6366f1;
+  --accent-2: #7c6ef6;
+  --accent-3: #a855f7;
+  --accent-glow: rgba(139, 92, 246, 0.45);
+  --accent-soft: rgba(124, 110, 246, 0.16);
+
+  /* Dark Mode */
+  --bg-main: #0b1124;
+  --bg-secondary: #10182f;
+  --bg-nav: rgba(4, 8, 22, 0.96);
+  --bg-card: #131e38;
+  --bg-card-hover: #1a2848;
+  --bg-drawer: #091022;
+  --bg-code: #0d1629;
+  --bg-code-header: #18233c;
+  --border-color: rgba(148, 163, 184, 0.18);
+  --border-hover: rgba(124, 110, 246, 0.6);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #d5dfec;
+  --text-muted: #9aa9bf;
+
+  --badge-green-bg: rgba(16, 185, 129, 0.14);
+  --badge-green-border: rgba(16, 185, 129, 0.34);
+  --badge-green-text: #34d399;
+
+  --orbit-dashed: rgba(139, 92, 246, 0.48);
+  --orbit-solid: rgba(139, 92, 246, 0.3);
+  --shadow-card: 0 10px 26px rgba(0, 0, 0, 0.38);
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Light Mode */
+html:not(.dark) {
+  --bg-main: #f8fafc;
+  --bg-secondary: #f1f5f9;
+  --bg-nav: rgba(236, 241, 249, 0.96);
+  --bg-card: #ffffff;
+  --bg-card-hover: #f8fafc;
+  --bg-drawer: #ffffff;
+  --bg-code: #0f172a;
+  --bg-code-header: #1e293b;
+  --border-color: rgba(15, 23, 42, 0.12);
+  --border-hover: rgba(124, 58, 237, 0.5);
+
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+
+  --badge-green-bg: rgba(16, 185, 129, 0.1);
+  --badge-green-border: rgba(16, 185, 129, 0.3);
+  --badge-green-text: #059669;
+
+  --orbit-dashed: rgba(124, 110, 246, 0.45);
+  --orbit-solid: rgba(124, 110, 246, 0.28);
+  --shadow-card: 0 8px 22px rgba(15, 23, 42, 0.08);
+}
+
+/* ألوان الثيم الـ 6 */
+[data-accent-theme="coral"] {
+  --accent-1: #f43f5e;
+  --accent-2: #fb7185;
+  --accent-3: #fda4af;
+  --accent-glow: rgba(251, 113, 133, 0.45);
+  --accent-soft: rgba(251, 113, 133, 0.15);
+  --orbit-dashed: rgba(251, 113, 133, 0.48);
+  --orbit-solid: rgba(251, 113, 133, 0.3);
+}
+
+[data-accent-theme="emerald"] {
+  --accent-1: #059669;
+  --accent-2: #10b981;
+  --accent-3: #34d399;
+  --accent-glow: rgba(16, 185, 129, 0.42);
+  --accent-soft: rgba(16, 185, 129, 0.15);
+  --orbit-dashed: rgba(16, 185, 129, 0.48);
+  --orbit-solid: rgba(16, 185, 129, 0.3);
+}
+
+[data-accent-theme="sky"] {
+  --accent-1: #0284c7;
+  --accent-2: #0ea5e9;
+  --accent-3: #38bdf8;
+  --accent-glow: rgba(14, 165, 233, 0.42);
+  --accent-soft: rgba(14, 165, 233, 0.15);
+  --orbit-dashed: rgba(14, 165, 233, 0.48);
+  --orbit-solid: rgba(14, 165, 233, 0.3);
+}
+
+[data-accent-theme="rose"] {
+  --accent-1: #e11d48;
+  --accent-2: #f43f5e;
+  --accent-3: #fb7185;
+  --accent-glow: rgba(244, 63, 94, 0.45);
+  --accent-soft: rgba(244, 63, 94, 0.15);
+  --orbit-dashed: rgba(244, 63, 94, 0.48);
+  --orbit-solid: rgba(244, 63, 94, 0.3);
+}
+
+[data-accent-theme="orange"] {
+  --accent-1: #ea580c;
+  --accent-2: #f97316;
+  --accent-3: #fb923c;
+  --accent-glow: rgba(249, 115, 22, 0.42);
+  --accent-soft: rgba(249, 115, 22, 0.15);
+  --orbit-dashed: rgba(249, 115, 22, 0.48);
+  --orbit-solid: rgba(249, 115, 22, 0.3);
+}
+
+/* ================= Reset & Base ================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  font-family: var(--font-main);
+  font-size: 18px;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  line-height: 1.65;
+  overflow-x: hidden;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+}
+
+.container {
+  width: min(1320px, 94%);
+  margin-inline: auto;
+}
+
+.accent-text {
+  color: var(--accent-2);
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 76px;
+  z-index: 1000;
+  background: var(--bg-nav);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.32);
+  transition: background-color var(--transition), box-shadow var(--transition), height var(--transition);
+}
+
+.navbar.scrolled {
+  height: 70px;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.45);
+}
+
+.nav-container {
+  width: 100%;
+  height: 100%;
+  padding-inline: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  font-weight: 800;
+  font-size: 1.42rem;
+}
+
+.brand-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-3));
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 16px var(--accent-glow);
+  transition: transform var(--transition);
+}
+
+.brand:hover .brand-icon {
+  transform: rotate(-6deg) scale(1.05);
+}
+
+.brand-name {
+  background: linear-gradient(135deg, var(--accent-2), var(--accent-3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.nav-left-group {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-link {
+  position: relative;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  padding: 6px 0;
+  transition: color var(--transition);
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  right: 0;
+  width: 0;
+  height: 2.5px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-3));
+  transition: width var(--transition);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--accent-2);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+.theme-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+}
+
+.toggle-track {
+  width: 58px;
+  height: 30px;
+  border-radius: 999px;
+  background: #1a243b;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  display: flex;
+  align-items: center;
+  padding: 3px;
+  transition: background-color var(--transition), border-color var(--transition);
+}
+
+.toggle-thumb {
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background: #334155;
+  color: var(--accent-2);
+  display: grid;
+  place-items: center;
+  transform: translateX(0);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background-color var(--transition), color var(--transition);
+}
+
+.icon-sun {
+  display: none;
+}
+
+html:not(.dark) .toggle-track {
+  background: #cbd5e1;
+  border-color: #94a3b8;
+}
+
+html:not(.dark) .toggle-thumb {
+  transform: translateX(-27px);
+  background: #ffffff;
+  color: #f59e0b;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+}
+
+html:not(.dark) .icon-moon {
+  display: none;
+}
+
+html:not(.dark) .icon-sun {
+  display: block;
+}
+
+.menu-btn {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  padding: 8px;
+}
+
+.menu-btn span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--text-primary);
+  border-radius: 2px;
+}
+
+/* ================= قايمة تخصيص المظهر الجانبية ================= */
+.settings-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: 320px;
+  z-index: 1200;
+  background: var(--bg-drawer);
+  border-left: 1px solid var(--border-color);
+  box-shadow: -12px 0 36px rgba(0, 0, 0, 0.42);
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), background-color var(--transition);
+  overflow: visible;
+}
+
+.settings-drawer.open {
+  transform: translateX(0);
+}
+
+.settings-trigger {
+  position: absolute;
+  top: 50%;
+  left: -46px;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 12px 0 0 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-right: none;
+  color: var(--text-primary);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: -4px 4px 16px rgba(0, 0, 0, 0.28);
+  transition: color var(--transition), border-color var(--transition), background-color var(--transition);
+}
+
+.settings-trigger svg {
+  animation: spinOrbit 10s linear infinite;
+}
+
+.settings-trigger:hover {
+  color: var(--accent-2);
+  border-color: var(--border-hover);
+}
+
+.drawer-inner {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 20px 18px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.drawer-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-primary);
+}
+
+.drawer-title svg {
+  color: var(--accent-2);
+}
+
+.drawer-title h3 {
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.drawer-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.drawer-close:hover {
+  color: var(--text-primary);
+  border-color: var(--border-hover);
+}
+
+.drawer-body {
+  padding: 22px 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.label-icon {
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.font-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.font-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 16px;
+  border-radius: 13px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-color);
+  color: var(--text-primary);
+  cursor: pointer;
+  text-align: right;
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.font-card:hover {
+  border-color: var(--border-hover);
+}
+
+.font-card.active {
+  border-color: var(--accent-2);
+  background: var(--accent-soft);
+}
+
+.font-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.font-name {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.font-sub {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.font-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent-2);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.font-card.active .font-check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.theme-colors {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px 10px;
+  justify-items: center;
+  padding-inline: 4px;
+}
+
+.color-dot {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--dot);
+  border: 2.5px solid transparent;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.color-dot:hover {
+  transform: scale(1.1);
+}
+
+.color-dot.active {
+  box-shadow: 0 0 0 3px var(--bg-drawer), 0 0 0 5.5px var(--dot);
+  transform: scale(1.05);
+}
+
+.drawer-footer {
+  padding: 16px 20px 20px;
+  border-top: 1px solid var(--border-color);
+}
+
+.reset-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.reset-btn:hover {
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+  background: var(--bg-card-hover);
+}
+
+/* ================= زرار الصاروخ للرجوع لأعلى الصفحة ================= */
+.scroll-top-btn {
+  position: fixed;
+  bottom: 26px;
+  left: 26px;
+  z-index: 950;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 8px 24px var(--accent-glow);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(18px) scale(0.9);
+  transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+}
+
+.scroll-top-btn.visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.scroll-top-btn:hover {
+  transform: translateY(-6px) scale(1.08);
+  box-shadow: 0 14px 32px var(--accent-glow), 0 0 0 4px var(--accent-soft);
+}
+
+.scroll-top-btn .rocket-svg {
+  transition: transform 0.3s ease;
+}
+
+.scroll-top-btn:hover .rocket-svg {
+  transform: translateY(-3px);
+}
+
+/* ================= HERO SECTION ================= */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  padding: 104px 0 92px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-bg-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glow-1 {
+  width: 480px;
+  height: 480px;
+  background: var(--accent-glow);
+  top: 16%;
+  left: 10%;
+  opacity: 0.34;
+}
+
+.glow-2 {
+  width: 380px;
+  height: 380px;
+  background: rgba(56, 189, 248, 0.14);
+  bottom: 8%;
+  right: 6%;
+  opacity: 0.25;
+}
+
+html:not(.dark) .glow-1,
+html:not(.dark) .glow-2 {
+  opacity: 0.14;
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 36px;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 17px;
+  border-radius: 999px;
+  background: var(--badge-green-bg);
+  border: 1px solid var(--badge-green-border);
+  color: var(--badge-green-text);
+  font-size: 0.98rem;
+  font-weight: 700;
+  margin-bottom: 22px;
+}
+
+.status-dot {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #10b981;
+}
+
+.status-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: rgba(16, 185, 129, 0.55);
+  animation: pulseDot 1.8s ease-out infinite;
+}
+
+.hero-greeting {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.wave-emoji {
+  display: inline-block;
+  transform-origin: 70% 70%;
+  animation: waveHand 2.2s ease-in-out infinite;
+}
+
+.hero-name {
+  font-size: clamp(3.6rem, 6vw, 5.2rem);
+  font-weight: 900;
+  line-height: 1.12;
+  background: linear-gradient(135deg, var(--accent-2), var(--accent-3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 22px;
+}
+
+.role-wrapper {
+  margin-bottom: 24px;
+}
+
+.role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  padding: 7px 10px 7px 20px;
+  border-radius: 999px;
+  box-shadow: var(--shadow-card);
+}
+
+.role-icon {
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-3));
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.role-text {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.hero-description {
+  font-size: 1.26rem;
+  color: var(--text-muted);
+  max-width: 590px;
+  margin-bottom: 32px;
+  text-align: right;
+}
+
+.hero-description .highlight {
+  color: var(--accent-2);
+  font-weight: 700;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-bottom: 30px;
+  align-self: flex-end;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  padding: 15px 30px;
+  border-radius: 14px;
+  font-size: 1.12rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition), background-color var(--transition);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  color: #ffffff;
+  box-shadow: 0 8px 24px var(--accent-glow);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px var(--accent-glow);
+}
+
+.btn-primary .btn-arrow {
+  transition: transform var(--transition);
+}
+
+.btn-primary:hover .btn-arrow {
+  transform: translateX(-5px);
+}
+
+.btn-secondary {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-card);
+}
+
+.btn-secondary:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-hover);
+  background: var(--bg-card-hover);
+}
+
+.tech-stack {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+  align-self: flex-end;
+}
+
+.tech-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.tech-pill:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+}
+
+/* ================= العمود الأيسر بالهيرو (بدون أي هوفر على الصورة أو اللوجوهات) ================= */
+.hero-visual {
+  position: relative;
+  width: min(540px, 100%);
+  aspect-ratio: 1 / 0.86;
+  margin-inline: auto;
+}
+
+.orbit-system {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 80%;
+  aspect-ratio: 1 / 1;
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.orbit-outer-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--orbit-dashed);
+  transform-origin: center center;
+  will-change: transform;
+  animation: spinOrbit 18s linear infinite;
+}
+
+.orbit-inner {
+  position: absolute;
+  inset: 9.5%;
+  border-radius: 50%;
+  border: 1.5px solid var(--orbit-solid);
+}
+
+.avatar-stage {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 59%;
+  aspect-ratio: 1 / 1;
+  transform: translateY(-50%);
+  z-index: 2;
+}
+
+.avatar-ambient-glow {
+  position: absolute;
+  inset: -6%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 72%);
+  filter: blur(22px);
+  z-index: 0;
+  animation: glowPulse 4s ease-in-out infinite;
+}
+
+.avatar-ring {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 5px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-2), var(--accent-3), var(--accent-1));
+  box-shadow: 0 0 40px var(--accent-glow);
+  z-index: 2;
+}
+
+.avatar-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--bg-secondary);
+  border: 3px solid var(--bg-main);
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* الأيقونات الـ 4 العائمة بدون هوفر */
+.floating-badge {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.badge-float-inner {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow-card);
+  will-change: transform;
+}
+
+.badge-react {
+  top: 0%;
+  right: -2%;
+}
+.badge-react .badge-float-inner {
+  animation: floatFast 2.3s ease-in-out infinite;
+}
+
+.badge-vue {
+  top: 23%;
+  left: -7%;
+}
+.badge-vue .badge-float-inner {
+  animation: floatFast 2.6s ease-in-out infinite 0.35s;
+}
+
+.badge-code {
+  top: 52%;
+  left: -6%;
+}
+.badge-code .badge-float-inner {
+  animation: floatFast 2.4s ease-in-out infinite 0.7s;
+}
+
+.badge-figma {
+  bottom: 0%;
+  right: -1%;
+}
+.badge-figma .badge-float-inner {
+  animation: floatFast 2.7s ease-in-out infinite 0.2s;
+}
+
+/* ================= مؤشر "اكتشف المزيد" ================= */
+.scroll-indicator {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  z-index: 3;
+  animation: bounceIndicator 1.6s ease-in-out infinite;
+  transition: color var(--transition);
+}
+
+.scroll-indicator:hover {
+  color: var(--accent-2);
+}
+
+.scroll-text {
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.mouse-icon {
+  width: 24px;
+  height: 38px;
+  border: 2px solid var(--text-muted);
+  border-radius: 999px;
+  display: flex;
+  justify-content: center;
+  padding-top: 6px;
+  transition: border-color var(--transition);
+}
+
+.scroll-indicator:hover .mouse-icon {
+  border-color: var(--accent-2);
+}
+
+.mouse-wheel {
+  width: 4px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--accent-2);
+  animation: scrollWheel 1.6s ease-in-out infinite;
+}
+
+/* ================= ABOUT SECTION (عن محمد عبده) ================= */
+.about-section {
+  position: relative;
+  padding: 100px 0 110px;
+  border-top: 1px solid var(--border-color);
+  background: radial-gradient(circle at 50% 0%, var(--accent-soft) 0%, transparent 48%);
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.section-eyebrow {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent-2);
+  margin-bottom: 6px;
+}
+
+.section-title {
+  font-size: clamp(2.4rem, 4.2vw, 3.4rem);
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--text-primary);
+  margin-bottom: 14px;
+}
+
+.section-underline {
+  width: 78px;
+  height: 4.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-3));
+}
+
+/* شبكة السكشن (عمودين) */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 54px;
+  align-items: start;
+}
+
+/* العمود الأيمن */
+.about-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: right;
+}
+
+.about-subtitle {
+  font-size: clamp(1.8rem, 2.8vw, 2.35rem);
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 18px;
+  line-height: 1.3;
+}
+
+.about-text {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+  line-height: 1.8;
+}
+
+.inline-tech {
+  color: var(--text-secondary);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* الـ 3 شارات */
+.about-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 14px 0 30px;
+}
+
+.about-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: 0.96rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-card);
+}
+
+.about-pill svg {
+  color: var(--accent-2);
+  flex-shrink: 0;
+}
+
+/* كارت ما أقدمه */
+.services-box {
+  width: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  padding: 26px 28px;
+  box-shadow: var(--shadow-card);
+}
+
+.services-box-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.services-box-header h4 {
+  font-size: 1.22rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.offer-rocket {
+  color: var(--accent-2);
+}
+
+.offer-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.offer-list li {
+  position: relative;
+  padding-right: 22px;
+  font-size: 1.06rem;
+  color: var(--text-secondary);
+}
+
+.offer-list li::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-2);
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+
+/* العمود الأيسر */
+.about-left {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* كارت الكود + هوفر يطلع لفوق ويعمل حدود وتوهج بنفس لون الثيم الحالي */
+.code-card {
+  width: 100%;
+  background: var(--bg-code);
+  border: 1.5px solid var(--border-color);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.code-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--accent-2);
+  box-shadow: 0 18px 42px -8px var(--accent-glow), 0 0 0 1px var(--accent-2);
+}
+
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+  padding: 14px 20px;
+  background: var(--bg-code-header);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.window-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot-red { background: #ef4444; }
+.dot-yellow { background: #f59e0b; }
+.dot-green { background: #22c55e; }
+
+.code-filename {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.92rem;
+  color: #94a3b8;
+}
+
+.code-body {
+  padding: 24px 26px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.96rem;
+  line-height: 1.85;
+  color: #e2e8f0;
+  overflow-x: auto;
+  text-align: left;
+}
+
+.tok-comment { color: #64748b; }
+.tok-keyword { color: #c084fc; }
+.tok-var { color: #60a5fa; }
+.tok-prop { color: #34d399; }
+.tok-str { color: #fbbf24; }
+.tok-num { color: #fb923c; }
+.tok-bool { color: #38bdf8; }
+
+/* كروت الإحصائيات الـ 3 */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 22px 14px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.stat-card:hover {
+  border-color: var(--accent-2);
+  transform: translateY(-3px);
+}
+
+.stat-number {
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--accent-2);
+  line-height: 1.2;
+}
+
+.stat-label {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* أيقونات السوشيال ميديا الـ 4 */
+.social-links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.social-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.social-btn:hover {
+  transform: translateY(-4px);
+  color: #ffffff;
+}
+
+/* GitHub -> أخضر */
+.social-github:hover {
+  background: #10b981;
+  border-color: #10b981;
+  box-shadow: 0 10px 22px rgba(16, 185, 129, 0.42);
+}
+
+/* LinkedIn -> أزرق */
+.social-linkedin:hover {
+  background: #0a66c2;
+  border-color: #0a66c2;
+  box-shadow: 0 10px 22px rgba(10, 102, 194, 0.45);
+}
+
+/* Twitter -> لبني */
+.social-twitter:hover {
+  background: #38bdf8;
+  border-color: #38bdf8;
+  box-shadow: 0 10px 22px rgba(56, 189, 248, 0.45);
+}
+
+/* Instagram -> ألوان الإنستجرام */
+.social-instagram:hover {
+  background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  border-color: #dc2743;
+  box-shadow: 0 10px 22px rgba(220, 39, 67, 0.45);
+}
+
+/* ================= سكاشن تجريبية ================= */
+.demo-section {
+  min-height: 55vh;
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--border-color);
+  text-align: center;
+}
+
+.demo-section h2 {
+  font-size: 2.3rem;
+  margin-bottom: 12px;
+  color: var(--accent-2);
+}
+
+.demo-section p {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+}
+
+/* ================= Keyframes ================= */
+@keyframes pulseDot {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(2.3);
+    opacity: 0;
+  }
+}
+
+@keyframes waveHand {
+  0%, 100% { transform: rotate(0deg); }
+  15% { transform: rotate(16deg); }
+  30% { transform: rotate(-10deg); }
+  45% { transform: rotate(14deg); }
+  60% { transform: rotate(-4deg); }
+  75% { transform: rotate(0deg); }
+}
+
+@keyframes spinOrbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes floatFast {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-13px);
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.75; transform: scale(0.98); }
+  50% { opacity: 1; transform: scale(1.03); }
+}
+
+@keyframes bounceIndicator {
+  0%, 100% {
+    transform: translate(-50%, 0);
+  }
+  50% {
+    transform: translate(-50%, -10px);
+  }
+}
+
+@keyframes scrollWheel {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 0.45;
+  }
+}
+
+/* ================= التجاوب مع الشاشات (Responsive) ================= */
+@media (max-width: 1024px) {
+  .hero-grid,
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .hero-grid {
+    text-align: center;
+  }
+
+  .hero-content {
+    align-items: center;
+  }
+
+  .hero-description {
+    text-align: center;
+  }
+
+  .hero-buttons,
+  .tech-stack {
+    align-self: center;
+    justify-content: center;
+  }
+
+  .hero-visual {
+    width: min(440px, 92vw);
+  }
+
+  .scroll-indicator {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    margin-top: 38px;
+    animation: bounceIndicatorMobile 1.6s ease-in-out infinite;
+  }
+
+  .social-links {
+    justify-content: center;
+  }
+}
+
+@keyframes bounceIndicatorMobile {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@media (max-width: 860px) {
+  .nav-container {
+    padding-inline: 18px;
+  }
+
+  .menu-btn {
+    display: flex;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 76px;
+    right: 0;
+    left: 0;
+    flex-direction: column;
+    background: var(--bg-nav);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border-color);
+    padding: 20px;
+    gap: 16px;
+    transform: translateY(-130%);
+    opacity: 0;
+    pointer-events: none;
+    transition: var(--transition);
+  }
+
+  .nav-links.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .badge-float-inner {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+
+  .code-body {
+    padding: 18px;
+    font-size: 0.85rem;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ================= SKILLS SECTION (المهارات والتقنيات) ================= */
+.skills-section {
+  position: relative;
+  padding: 100px 0 120px;
+  border-top: 1px solid var(--border-color);
+}
+
+/* شبكة الـ 6 كروت اللي فوق */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-bottom: 38px;
+}
+
+.skill-card {
+  background: var(--bg-code);
+  border: 1.5px solid var(--border-color);
+  border-radius: 20px;
+  padding: 34px 32px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: transform 0.28s ease, border-color 0.28s ease;
+}
+
+html:not(.dark) .skill-card {
+  background: var(--bg-card);
+}
+
+/* هوفر زوم بسيط + البوردر يقلب بلون الثيم بس من غير أي إضاءة أو توهج */
+.skill-card:hover {
+  transform: scale(1.03);
+  border-color: var(--accent-2);
+}
+
+.skill-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.skill-title {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: 0.2px;
+}
+
+.skill-icon {
+  color: var(--accent-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.skill-icon svg {
+  width: 34px;
+  height: 34px;
+}
+
+.skill-icon-text {
+  font-family: "JetBrains Mono", sans-serif;
+  font-size: 2.1rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* شريط التقدم */
+.skill-bar-track {
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.16);
+  overflow: hidden;
+}
+
+.skill-bar-fill {
+  height: 100%;
+  width: var(--level, 85%);
+  border-radius: 999px;
+  background: linear-gradient(270deg, var(--accent-1), var(--accent-2), var(--accent-3));
+}
+
+.skill-desc {
+  font-size: 1.12rem;
+  color: var(--text-muted);
+  text-align: right;
+  line-height: 1.7;
+}
+
+/* شبكة الـ 4 كروت الثابتة تحت (بدون أي هوفر) */
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+}
+
+.tool-card {
+  background: var(--bg-code);
+  border: 1.5px solid var(--border-color);
+  border-radius: 20px;
+  padding: 34px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  cursor: default;
+}
+
+html:not(.dark) .tool-card {
+  background: var(--bg-card);
+}
+
+.tool-logo {
+  display: block;
+  width: 44px;
+  height: 44px;
+}
+
+.tool-name {
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+/* تجاوب السكشن مع الشاشات الصغيرة */
+@media (max-width: 1024px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tools-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tools-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+/* ================= PORTFOLIO SECTION (معرض المشاريع) ================= */
+.portfolio-section {
+  position: relative;
+  padding: 100px 0 115px;
+  border-top: 1px solid var(--border-color);
+}
+
+/* أزرار الفلترة */
+.portfolio-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 46px;
+}
+
+.filter-btn {
+  padding: 12px 26px;
+  border-radius: 13px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--accent-2);
+  color: var(--text-primary);
+}
+
+.filter-btn.active {
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  box-shadow: 0 8px 22px var(--accent-glow);
+}
+
+/* شبكة المشاريع (3 أعمدة) */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+/* كارت المشروع */
+.project-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-color);
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.3s ease;
+  animation: fadeCardIn 0.35s ease;
+}
+
+.project-card.hidden {
+  display: none;
+}
+
+.project-card:hover {
+  border-color: var(--accent-2);
+}
+
+/* حاوية الصورة (مكبرة عشان تاخد ~62% من ارتفاع الكارت) */
+.project-image-wrap {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+  background: var(--bg-secondary);
+}
+
+.project-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.project-card:hover .project-img {
+  transform: scale(1.07);
+}
+
+.project-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 17, 36, 0.12) 0%, rgba(11, 17, 36, 0.72) 100%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.project-card:hover .project-img-overlay {
+  opacity: 1;
+}
+
+/* محتوى الكارت (مضغوط ومتناسق تحت الصورة) */
+.project-body {
+  padding: 16px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.project-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.project-category {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 13px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-2);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.project-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.project-action-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: rgba(148, 163, 184, 0.12);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  display: grid;
+  place-items: center;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.project-action-btn:hover {
+  background: var(--accent-2);
+  border-color: var(--accent-2);
+  color: #ffffff;
+}
+
+.project-title {
+  font-size: 1.28rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 5px;
+  text-align: right;
+  line-height: 1.3;
+}
+
+.project-desc {
+  font-size: 0.94rem;
+  color: var(--text-muted);
+  text-align: right;
+  line-height: 1.55;
+  margin-bottom: 14px;
+  flex: 1;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 7px;
+}
+
+.project-tag {
+  padding: 4px 10px;
+  border-radius: 7px;
+  background: rgba(148, 163, 184, 0.12);
+  color: var(--text-secondary);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* الزرار السفلي (يطلع لفوق بس عند الهوفر) */
+.portfolio-cta-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 52px;
+}
+
+.portfolio-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  padding: 16px 38px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  color: #ffffff;
+  font-size: 1.18rem;
+  font-weight: 800;
+  transition: transform 0.25s ease;
+}
+
+.portfolio-cta-btn:hover {
+  transform: translateY(-5px);
+}
+
+@keyframes fadeCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* تجاوب معرض المشاريع مع الشاشات الصغيرة */
+@media (max-width: 1080px) {
+  .portfolio-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-image-wrap {
+    height: 250px;
+  }
+
+  .filter-btn {
+    padding: 10px 18px;
+    font-size: 0.96rem;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ================= EXPERIENCE SECTION (الخبرة العملية) ================= */
+.experience-section {
+  position: relative;
+  padding: 100px 0 115px;
+  border-top: 1px solid var(--border-color);
+}
+
+/* حاوية الخط الزمني */
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  padding: 12px 0 24px;
+}
+
+/* الخط العمودي في النص */
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--accent-2), var(--accent-1), var(--accent-3));
+}
+
+/* كل صف في الخط الزمني */
+.timeline-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+/* الكارت اليمين (في RTL = flex-start) */
+.timeline-right {
+  justify-content: flex-start;
+}
+
+/* الكارت الشمال (في RTL = flex-end) */
+.timeline-left {
+  justify-content: flex-end;
+}
+
+/* النقطة الدائرية على الخط في النص */
+.timeline-dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent-2);
+  border: 4px solid var(--bg-main);
+  z-index: 3;
+}
+
+/* كارت الخبرة */
+.timeline-card {
+  position: relative;
+  width: calc(50% - 34px);
+  background: var(--bg-code);
+  border: 1.5px solid var(--border-color);
+  border-radius: 18px;
+  padding: 28px 30px;
+  transition: border-color 0.25s ease;
+}
+
+/* السهم الصغير المتصل ببوردر الكارت */
+.timeline-card::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  background: var(--bg-code);
+  transition: border-color 0.25s ease;
+}
+
+/* سهم الكارت اليمين بيشاور شمال ناحية النقطة */
+.timeline-right .timeline-card::after {
+  left: -8px;
+  transform: translateY(-50%) rotate(45deg);
+  border-left: 1.5px solid var(--border-color);
+  border-bottom: 1.5px solid var(--border-color);
+}
+
+/* سهم الكارت الشمال بيشاور يمين ناحية النقطة */
+.timeline-left .timeline-card::after {
+  right: -8px;
+  transform: translateY(-50%) rotate(45deg);
+  border-top: 1.5px solid var(--border-color);
+  border-right: 1.5px solid var(--border-color);
+}
+
+/* الهوفر: البوردر + السهم بس بيتغير لونهم للون الثيم من غير أي حاجة تانية */
+.timeline-card:hover,
+.timeline-card:hover::after {
+  border-color: var(--accent-2);
+}
+
+html:not(.dark) .timeline-card,
+html:not(.dark) .timeline-card::after {
+  background: var(--bg-card);
+}
+
+/* الجزء العلوي في الكارت (التاريخ + الأيقونة) */
+.timeline-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+/* في الكروت الشمال الأيقونة يمين والتاريخ شمال زي الصور */
+.timeline-left .timeline-card-top {
+  flex-direction: row-reverse;
+}
+
+.timeline-date {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 15px;
+  border-radius: 9px;
+  background: var(--accent-soft);
+  color: var(--accent-2);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.timeline-icon {
+  color: var(--accent-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.timeline-role {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  text-align: right;
+  margin-bottom: 4px;
+  line-height: 1.35;
+}
+
+.timeline-company {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--accent-2);
+  text-align: right;
+  margin-bottom: 12px;
+}
+
+.timeline-desc {
+  font-size: 1.02rem;
+  color: var(--text-muted);
+  text-align: right;
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+
+.timeline-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+/* في الكروت الشمال التاجات متجهة للشمال زي الصور */
+.timeline-left .timeline-tags {
+  justify-content: flex-end;
+}
+
+.timeline-tag {
+  padding: 5px 13px;
+  border-radius: 8px;
+  background: rgba(148, 163, 184, 0.13);
+  color: var(--text-secondary);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+/* الـ 3 كروت الثابتة تحت (بدون أي هوفر) */
+.experience-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-top: 68px;
+}
+
+.highlight-card {
+  background: var(--bg-code);
+  border: 1.5px solid var(--border-color);
+  border-radius: 20px;
+  padding: 36px 26px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  cursor: default;
+}
+
+html:not(.dark) .highlight-card {
+  background: var(--bg-card);
+}
+
+.highlight-icon {
+  width: 58px;
+  height: 58px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  margin-bottom: 4px;
+}
+
+.highlight-title {
+  font-size: 1.42rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.highlight-desc {
+  font-size: 1.02rem;
+  color: var(--text-muted);
+  line-height: 1.75;
+}
+
+/* تجاوب السكشن مع الشاشات الصغيرة */
+@media (max-width: 900px) {
+  .timeline::before {
+    left: auto;
+    right: 16px;
+    transform: none;
+  }
+
+  .timeline-dot {
+    left: auto;
+    right: 17.5px;
+    transform: translate(50%, -50%);
+  }
+
+  .timeline-right,
+  .timeline-left {
+    justify-content: flex-end;
+  }
+
+  .timeline-card {
+    width: calc(100% - 48px);
+    padding: 24px 22px;
+  }
+
+  .timeline-left .timeline-card-top {
+    flex-direction: row;
+  }
+
+  .timeline-left .timeline-tags {
+    justify-content: flex-start;
+  }
+
+  /* على الموبايل كل الأسهم تشاور يمين ناحية الخط */
+  .timeline-right .timeline-card::after,
+  .timeline-left .timeline-card::after {
+    left: auto;
+    right: -8px;
+    transform: translateY(-50%) rotate(45deg);
+    border-left: none;
+    border-bottom: none;
+    border-top: 1.5px solid var(--border-color);
+    border-right: 1.5px solid var(--border-color);
+  }
+
+  .timeline-card:hover::after {
+    border-color: var(--accent-2);
+  }
+
+  .experience-highlights {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ================= TESTIMONIALS SECTION (ماذا يقول العملاء - كامل) ================= */
+.testimonials-section {
+  position: relative;
+  padding: 100px 0 0;
+  border-top: 1px solid var(--border-color);
+}
+
+/* حاوية السلايدر + الأسهم */
+.testimonials-slider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.testimonials-viewport {
+  overflow: hidden;
+  width: 100%;
+  padding: 4px 2px;
+}
+
+.testimonials-track {
+  display: flex;
+  gap: 24px;
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+/* كارت العميل (3 كروت ظاهرين على الديسكتوب) */
+.testimonial-card {
+  flex: 0 0 calc((100% - 48px) / 3);
+  background: var(--bg-code);
+  border: 1.5px solid var(--border-color);
+  border-radius: 20px;
+  padding: 30px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  transition: border-color 0.25s ease;
+}
+
+html:not(.dark) .testimonial-card {
+  background: var(--bg-card);
+}
+
+/* الهوفر على الكروت: البوردر بس يقلب لون الثيم */
+.testimonial-card:hover {
+  border-color: var(--accent-2);
+}
+
+/* رأس الكارت: الصورة يمين والاسم والوظيفة جنبها */
+.testimonial-head {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.client-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2.5px solid var(--accent-2);
+  flex-shrink: 0;
+  background: var(--bg-secondary);
+}
+
+.client-info {
+  text-align: right;
+}
+
+.client-name {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.3;
+  margin-bottom: 2px;
+}
+
+.client-role {
+  font-size: 0.94rem;
+  color: var(--text-muted);
+}
+
+/* النجوم الذهبية */
+.testimonial-stars {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+  color: #fbbf24;
+  font-size: 1.22rem;
+  line-height: 1;
+}
+
+/* نص التوصية */
+.testimonial-quote {
+  font-size: 1.04rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  text-align: right;
+}
+
+/* أزرار الأسهم الدائرية يمين وشمال */
+.slider-arrow {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-color);
+  color: var(--text-primary);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.slider-arrow:hover {
+  background: var(--accent-2);
+  border-color: var(--accent-2);
+  color: #ffffff;
+  box-shadow: 0 0 18px var(--accent-glow);
+}
+
+/* النقط السفلية */
+.slider-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 32px;
+}
+
+.slider-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(148, 163, 184, 0.35);
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.slider-dot:hover {
+  background: rgba(148, 163, 184, 0.65);
+}
+
+.slider-dot.active {
+  background: var(--accent-2);
+  transform: scale(1.22);
+}
+
+/* ================= بانر "جاهز تبدأ مشروعك؟" ================= */
+.testimonials-cta {
+  margin-top: 64px;
+  margin-bottom: 72px;
+  padding: 50px 32px;
+  border-radius: 26px;
+  background: linear-gradient(135deg, #000000 0%, #1d2d52 100%);
+  border: 2.5px solid var(--accent-2);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+html:not(.dark) .testimonials-cta {
+  background: linear-gradient(135deg, #eef2ff 0%, #e2e8f0 100%);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+}
+
+.cta-heading {
+  font-size: clamp(1.8rem, 3vw, 2.3rem);
+  font-weight: 900;
+  color: var(--text-primary);
+}
+
+.cta-subtext {
+  font-size: 1.12rem;
+  color: var(--text-muted);
+  max-width: 560px;
+  margin-bottom: 10px;
+}
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 32px;
+  border-radius: 14px;
+  font-size: 1.08rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease, filter 0.28s ease;
+}
+
+/* زرار تواصل معي الآن: بينور بس عند الهوفر */
+.cta-btn-primary {
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  color: #ffffff;
+  border: 1.5px solid transparent;
+}
+
+.cta-btn-primary:hover {
+  box-shadow: 0 0 28px var(--accent-glow), 0 0 12px var(--accent-2);
+  filter: brightness(1.08);
+}
+
+/* زرار شاهد المزيد من الأعمال: الخلفية تقلب أبيض والكلام والأيقونة يقلبوا أسود */
+.cta-btn-outline {
+  background: #0b1124;
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+}
+
+.cta-btn-outline:hover {
+  background: #ffffff;
+  color: #0b1124;
+  border-color: #ffffff;
+}
+
+/* ================= شريط الإنجازات والأرقام (4 عناصر) ================= */
+.achievements-strip {
+  width: 100%;
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+  padding: 68px 0 74px;
+}
+
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  text-align: center;
+}
+
+.achievement-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.achievement-icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  margin-bottom: 6px;
+}
+
+.achievement-number {
+  font-size: 2.35rem;
+  font-weight: 900;
+  color: var(--accent-2);
+  line-height: 1.15;
+}
+
+.achievement-label {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* ================= التجاوب مع الشاشات المتوسطة والصغيرة ================= */
+@media (max-width: 1024px) {
+  .testimonial-card {
+    flex: 0 0 calc((100% - 24px) / 2);
+  }
+
+  .achievements-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 36px 24px;
+  }
+}
+
+@media (max-width: 680px) {
+  .testimonials-slider {
+    gap: 10px;
+  }
+
+  .testimonial-card {
+    flex: 0 0 100%;
+    padding: 24px 20px;
+  }
+
+  .slider-arrow {
+    width: 40px;
+    height: 40px;
+  }
+
+  .testimonials-cta {
+    padding: 34px 20px;
+  }
+
+  .achievements-strip {
+    padding: 50px 0;
+  }
+
+  .achievements-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px 16px;
+  }
+}
+
+
+
+
+/* ================= CONTACT SECTION (تواصل معي - يلا نبدأ مشروعك) ================= */
+.contact-section {
+  position: relative;
+  padding: 105px 0 120px;
+  border-top: 1px solid var(--border-color);
+}
+
+.contact-header {
+  margin-bottom: 56px;
+}
+
+.contact-subtitle {
+  margin-top: 18px;
+  font-size: 1.18rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* شبكة السكشن (عمودين) */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.02fr;
+  gap: 36px;
+  align-items: start;
+}
+
+/* ================= العمود الأيمن: كروت التواصل + تابعني على ================= */
+.contact-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* كارت بيانات التواصل (البريد / الهاتف / الموقع) */
+.contact-info-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 28px 28px;
+  border-radius: 20px;
+  background: var(--bg-code);
+  border: 1.5px solid var(--border-color);
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+html:not(.dark) .contact-info-card {
+  background: var(--bg-card);
+}
+
+/* الهوفر: الكارت يطلع لفوق والبوردر يقلب لون الثيم */
+.contact-info-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent-2);
+  box-shadow: 0 12px 30px -12px var(--accent-glow);
+}
+
+/* مربع الأيقونة المضيء */
+.contact-icon-box {
+  width: 58px;
+  height: 58px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 6px 20px var(--accent-glow);
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease, filter 0.28s ease;
+}
+
+/* عند الوقوف على الكارت: الأيقونة تنوّر وتعمل زوم */
+.contact-info-card:hover .contact-icon-box {
+  transform: scale(1.12);
+  box-shadow: 0 0 28px var(--accent-glow), 0 0 14px var(--accent-2);
+  filter: brightness(1.12);
+}
+
+.contact-info-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  text-align: right;
+}
+
+.contact-label {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.contact-value {
+  font-size: 1.24rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.35;
+}
+
+.contact-note {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* كارت "تابعني على" ببوردر تخين بلون الثيم */
+.contact-social-box {
+  padding: 34px 28px;
+  border-radius: 22px;
+  background: var(--bg-code);
+  border: 2.5px solid var(--accent-2);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+html:not(.dark) .contact-social-box {
+  background: var(--bg-card);
+}
+
+.social-box-title {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.contact-social-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.contact-social-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 13px;
+  background: rgba(148, 163, 184, 0.12);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  display: grid;
+  place-items: center;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.behance-text {
+  font-family: "Tajawal", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  line-height: 1;
+}
+
+/* الهوفر على أيقونات تابعني على: الباك جراوند يقلب للون الثيم */
+.contact-social-btn:hover {
+  background: var(--accent-2);
+  border-color: var(--accent-2);
+  color: #ffffff;
+  transform: translateY(-4px);
+}
+
+/* ================= العمود الأيسر: فورم التواصل ================= */
+.contact-form-card {
+  padding: 36px 34px;
+  border-radius: 22px;
+  background: var(--bg-code);
+  border: 1.5px solid var(--border-color);
+  box-shadow: var(--shadow-card);
+}
+
+html:not(.dark) .contact-form-card {
+  background: var(--bg-card);
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: right;
+}
+
+.form-label {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.form-input,
+.form-textarea {
+  width: 100%;
+  padding: 15px 18px;
+  border-radius: 13px;
+  background: rgba(148, 163, 184, 0.1);
+  border: 1.5px solid var(--border-color);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+html:not(.dark) .form-input,
+html:not(.dark) .form-textarea {
+  background: #f8fafc;
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.input-ltr {
+  text-align: left;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  border-color: var(--accent-2);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.form-textarea {
+  resize: none;
+  min-height: 138px;
+  line-height: 1.7;
+}
+
+/* ================= القوايم المنسدلة المخصصة (نوع المشروع / الميزانية) ================= */
+.custom-select {
+  position: relative;
+  width: 100%;
+}
+
+.select-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 18px;
+  border-radius: 13px;
+  background: rgba(148, 163, 184, 0.1);
+  border: 1.5px solid var(--border-color);
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: right;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+html:not(.dark) .select-trigger {
+  background: #f8fafc;
+}
+
+.select-trigger:hover,
+.custom-select.open .select-trigger {
+  border-color: var(--accent-2);
+}
+
+.custom-select.open .select-trigger {
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.select-value.is-placeholder {
+  color: var(--text-muted);
+}
+
+.select-arrow {
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.custom-select.open .select-arrow {
+  transform: rotate(180deg);
+  color: var(--accent-2);
+}
+
+.select-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  left: 0;
+  z-index: 40;
+  list-style: none;
+  background: var(--bg-card);
+  border: 1.5px solid var(--accent-2);
+  border-radius: 14px;
+  padding: 8px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+.custom-select.open .select-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.select-option {
+  padding: 12px 15px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.select-option:hover {
+  background: var(--accent-soft);
+  color: var(--accent-2);
+}
+
+.select-option.selected {
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  color: #ffffff;
+}
+
+/* ================= زرار "ابعت الرسالة" (ينوّر + زوم + ظل متوهج بلون الثيم) ================= */
+.submit-btn {
+  width: 100%;
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 28px;
+  border-radius: 14px;
+  border: none;
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  color: #ffffff;
+  font-size: 1.15rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.26s ease, filter 0.26s ease;
+}
+
+.submit-btn:hover {
+  transform: scale(1.025);
+  filter: brightness(1.1);
+  box-shadow: 0 12px 34px var(--accent-glow), 0 0 20px var(--accent-2);
+}
+
+.submit-btn:active {
+  transform: scale(0.99);
+}
+
+.form-status {
+  min-height: 24px;
+  font-size: 0.98rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--accent-2);
+}
+
+.form-status.error {
+  color: #fb7185;
+}
+
+/* ================= التجاوب مع الشاشات الصغيرة ================= */
+@media (max-width: 960px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .contact-form-card {
+    padding: 28px 22px;
+  }
+}
+
+
+
+/* ================= FOOTER ================= */
+.site-footer {
+  background: #060b18;
+  border-top: 1px solid var(--border-color);
+  padding: 76px 0 32px;
+  transition: background-color var(--transition);
+}
+
+html:not(.dark) .site-footer {
+  background: #edf2f7;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.75fr 1fr 1fr;
+  gap: 56px;
+  align-items: start;
+  padding-bottom: 54px;
+}
+
+/* العمود الأيمن */
+.footer-brand-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: right;
+}
+
+.footer-brand {
+  margin-bottom: 20px;
+}
+
+.footer-bio {
+  font-size: 1.04rem;
+  color: var(--text-muted);
+  line-height: 1.85;
+  max-width: 520px;
+  margin-bottom: 26px;
+}
+
+/* كارت تحميل السيرة الذاتية (CV) */
+.cv-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-width: 310px;
+  max-width: 100%;
+  padding: 15px 18px 15px 20px;
+  border-radius: 16px;
+  background: var(--bg-code);
+  border: 1.5px solid var(--border-color);
+  margin-bottom: 24px;
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+html:not(.dark) .cv-card {
+  background: var(--bg-card);
+}
+
+.cv-card:hover {
+  border-color: var(--accent-2);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 26px -10px var(--accent-glow);
+}
+
+.cv-card-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.cv-icon-box {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent-2);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.cv-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.cv-eyebrow {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.cv-title {
+  font-size: 1.06rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.cv-arrow {
+  color: var(--text-secondary);
+  flex-shrink: 0;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.cv-card:hover .cv-arrow {
+  color: var(--accent-2);
+  transform: translateX(-5px);
+}
+
+/* سطر المشروع الحالي */
+.footer-current-work {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.98rem;
+}
+
+.work-dot {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent-2);
+  flex-shrink: 0;
+}
+
+.work-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: var(--accent-glow);
+  animation: pulseDot 1.8s ease-out infinite;
+}
+
+.work-label {
+  color: var(--text-muted);
+}
+
+.work-project {
+  color: var(--text-primary);
+  font-weight: 800;
+  padding-bottom: 3px;
+  border-bottom: 1.5px solid var(--accent-2);
+  transition: color 0.25s ease;
+}
+
+.work-project:hover {
+  color: var(--accent-2);
+}
+
+/* عمودي الروابط السريعة والخدمات */
+.footer-col {
+  text-align: right;
+}
+
+.footer-heading {
+  font-size: 1.24rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 22px;
+}
+
+.footer-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.footer-link,
+.footer-service {
+  display: inline-block;
+  font-size: 1.02rem;
+  color: var(--text-muted);
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.footer-link:hover {
+  color: var(--accent-2);
+  transform: translateX(-4px);
+}
+
+/* الشريط السفلي */
+.footer-bottom {
+  border-top: 1px solid var(--border-color);
+  padding-top: 26px;
+  text-align: right;
+}
+
+.footer-copy {
+  font-size: 0.96rem;
+  color: var(--text-muted);
+}
+
+/* التجاوب مع الشاشات المتوسطة والصغيرة */
+@media (max-width: 960px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .footer-brand-col {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .site-footer {
+    padding: 58px 0 28px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
+  .cv-card {
+    width: 100%;
+    min-width: 0;
+  }
+}
